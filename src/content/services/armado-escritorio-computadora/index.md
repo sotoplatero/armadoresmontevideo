@@ -24,8 +24,8 @@ Llevamos las herramientas y seguimos las instrucciones del fabricante. Antes de 
 
 | Artículo | Precio |
 |----------|--------|
-| Escritorios componibles, operativos y de hogar | $650 |
-| Escritorios gerenciales y de reunión | $900 |
+| Escritorios componibles, operativos y de hogar | $700 |
+| Escritorios gerenciales y de reunión | $1100 |
 
 Estos precios son orientativos: el precio final depende del modelo y tamaño del escritorio. Mandanos una foto por [WhatsApp](https://wa.me/59895881009) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
 

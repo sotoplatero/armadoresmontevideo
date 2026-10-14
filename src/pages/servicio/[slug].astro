@@ -5,6 +5,7 @@ import Container from "@components/container.astro";
 import FormatImage from "@components/FormatImage.astro";
 import Cta from "@components/cta.astro";
 import PageHero from "@components/PageHero.astro";
+import { neighborhoods } from "../../consts";
 
 const allServiceImages = import.meta.glob(
   "/src/content/services/**/*.{jpeg,jpg,png,gif,webp}", { eager: true }
@@ -19,20 +20,45 @@ export async function getStaticPaths() {
   }));
 }
 
-// Get related services (exclude current, Fisher-Yates shuffle)
-function getRelatedServices(services, currentSlug, count = 2) {
-  const others = services.filter(s => s.slug !== currentSlug);
-  for (let i = others.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [others[i], others[j]] = [others[j], others[i]];
-  }
-  return others.slice(0, count);
-}
+// Servicios relacionados por temática (fijos, para que el enlazado interno sea estable entre builds)
+const RELATED = {
+  "armado-placares-ropero": ["armado-comodas", "armado-juego-camas", "desarme-armado-muebles-mudanza"],
+  "armado-juego-camas": ["armado-cuna", "armado-comodas", "armado-placares-ropero"],
+  "armado-cuna": ["armado-juego-camas", "armado-comodas", "armado-placares-ropero"],
+  "armado-comodas": ["armado-placares-ropero", "armado-juego-camas", "armado-multiusos-estanteria"],
+  "armado-juego-comedor": ["armado-muebles-cocina", "armado-multiusos-estanteria", "armado-rack-tv"],
+  "armado-muebles-cocina": ["armado-mueble-bano", "armado-juego-comedor", "armado-multiusos-estanteria"],
+  "armado-mueble-bano": ["armado-muebles-cocina", "armado-multiusos-estanteria", "armado-comodas"],
+  "armado-escritorio-computadora": ["armado-muebles-oficina", "armado-multiusos-estanteria", "armado-rack-tv"],
+  "armado-muebles-oficina": ["armado-escritorio-computadora", "armado-multiusos-estanteria", "desarme-armado-muebles-mudanza"],
+  "armado-multiusos-estanteria": ["armado-rack-tv", "armado-escritorio-computadora", "armado-comodas"],
+  "armado-rack-tv": ["instalacion-soporte-tv-pared", "armado-multiusos-estanteria", "armado-escritorio-computadora"],
+  "instalacion-soporte-tv-pared": ["armado-rack-tv", "armado-multiusos-estanteria", "desarme-armado-muebles-mudanza"],
+  "desarme-armado-muebles-mudanza": ["armado-placares-ropero", "armado-juego-camas", "armado-juego-comedor"],
+};
+
+// Artículo del blog más útil para cada servicio (el resto cae en la guía de contratación)
+const RELATED_POST = {
+  "armado-juego-camas": "tips-armar-muebles",
+  "armado-cuna": "tips-armar-muebles",
+  "armado-muebles-cocina": "tips-armar-muebles",
+  "armado-mueble-bano": "tips-armar-muebles",
+  "armado-escritorio-computadora": "tips-armar-muebles",
+  "armado-rack-tv": "tips-armar-muebles",
+  "armado-placares-ropero": "mantener-muebles-armados",
+  "armado-comodas": "mantener-muebles-armados",
+  "armado-multiusos-estanteria": "mantener-muebles-armados",
+  "armado-juego-comedor": "mantener-muebles-armados",
+};
 
 // Get the entry directly from the prop on render
 const { entry, services } = Astro.props;
 const { Content } = await entry.render();
-const relatedServices = getRelatedServices(services, entry.slug);
+const relatedServices = (RELATED[entry.slug] ?? [])
+  .map(slug => services.find(s => s.slug === slug))
+  .filter(Boolean);
+const posts = await getCollection("blog");
+const relatedPost = posts.find(p => p.slug === (RELATED_POST[entry.slug] ?? "contratar-armador-profesional"));
 
 const heroImagePath = Object.keys(allServiceImages).find(p => p.startsWith(`/src/content/services/${entry.slug}/image`));
 const heroImage = heroImagePath ? allServiceImages[heroImagePath].default : null;
@@ -105,14 +131,34 @@ const serviceSchema = [
     </div>
     <div class="mt-16">
       <h2 class="text-2xl font-bold">Servicios Relacionados</h2>
-      <div class="grid sm:grid-cols-2 gap-4 mt-4">
+      <div class="grid sm:grid-cols-3 gap-4 mt-4">
         {relatedServices.map(service => (
-          <a href={`/servicio/${service.slug}/`} class="block p-4 border rounded-md hover:bg-gray-100 transition">
-            <h3 class="text-xl font-semibold">{service.data.menu}</h3>
-            <p>{service.data.description}</p>
-          </a>
+          <div class="p-4 border rounded-md hover:bg-gray-100 transition">
+            <h3 class="text-xl font-semibold"><a href={`/servicio/${service.slug}/`}>{service.data.menu}</a></h3>
+            <p class="mt-1 text-slate-600">{service.data.description}</p>
+          </div>
         ))}
       </div>
+    </div>
+    {relatedPost && (
+      <div class="mt-12">
+        <h2 class="text-2xl font-bold">Del blog</h2>
+        <p class="mt-4">
+          <a href={`/blog/${relatedPost.slug}/`} class="text-indigo-600 hover:underline font-semibold">{relatedPost.data.title}</a>
+          <span class="block text-slate-600">{relatedPost.data.description}</span>
+        </p>
+      </div>
+    )}
+    <div class="mt-12">
+      <h2 class="text-2xl font-bold">{entry.data.menu} por barrio</h2>
+      <p class="mt-4 text-slate-700">
+        Vamos a domicilio en toda la zona:
+        {neighborhoods.map((n, i) => (
+          <>
+            <a href={`/armador-de-muebles-en-${n.slug}/`} class="text-indigo-600 hover:underline">{n.name}</a>{i < neighborhoods.length - 1 ? ", " : "."}
+          </>
+        ))}
+      </p>
     </div>
     <Cta/>
   </Container>

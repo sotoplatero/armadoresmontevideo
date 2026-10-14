@@ -23,7 +23,7 @@ Armamos racks, centros de entretenimiento, muebles con estantes y cualquier mueb
 
 | Artículo | Precio |
 |----------|--------|
-| Rack para TV / centro de entretenimiento | $650 |
+| Rack para TV / centro de entretenimiento | $700 |
 
 Estos precios son orientativos: el precio final depende del modelo y tamaño del mueble. Mandanos una foto por [WhatsApp](https://wa.me/59895881009) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días — y si lo necesitás hoy, armamos en el día sin recargo. [Ver todos los precios](/precios/).
 

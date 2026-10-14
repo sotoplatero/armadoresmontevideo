@@ -1,6 +1,6 @@
 ---
-title: Armado de Roperos y Placares en Montevideo — Desde $700
-description: Armamos tu ropero o placard a domicilio en Montevideo, desde $700. De 2 a 8 puertas, corredizos y con espejo, de cualquier marca. Con garantía. Cotizá por WhatsApp.
+title: Armado de Roperos y Placares en Montevideo — Desde $750
+description: Armamos tu ropero o placard a domicilio en Montevideo, desde $750. De 2 a 8 puertas, corredizos y con espejo, de cualquier marca. Con garantía. Cotizá por WhatsApp.
 menu: Armado de Roperos/Placard
 ---
 
@@ -14,12 +14,12 @@ Armamos roperos de todo tipo: de 2 a 8 puertas, con puertas corredizas, con espe
 
 | Artículo                                           | Precio  |
 |----------------------------------------------------|---------|
-| Placard 2 puertas con cajones                     | $700    |
-| Placard 4 puertas con cajones                     | $1000   |
+| Placard 2 puertas con cajones                     | $750    |
+| Placard 4 puertas con cajones                     | $1050   |
 | Placard 6 puertas con cajones                     | $1300   |
-| Placard 8 puertas con cajones                     | $1500   |
+| Placard 8 puertas con cajones                     | $1600   |
 | Placard 2 puertas corredizas y cajones            | $1100   |
-| Placard 3 puertas corredizas con espejo y cajones | $1600   |
+| Placard 3 puertas corredizas con espejo y cajones | $1800   |
 
 Estos precios son orientativos: el precio final depende del modelo y tamaño del ropero. Mandanos una foto por [WhatsApp](https://wa.me/59895881009) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días — y si lo necesitás hoy, armamos en el día sin recargo. [Ver todos los precios](/precios/).
 

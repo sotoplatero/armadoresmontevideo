@@ -10,12 +10,18 @@ export async function getStaticPaths() {
   const blogEntries = await getCollection("blog");
   return blogEntries.map((entry) => ({
     params: { slug: entry.slug },
-    props: { entry },
+    props: { entry, blogEntries },
   }));
 }
 
 // Get the entry directly from the prop on render
-const { entry } = Astro.props;
+const { entry, blogEntries } = Astro.props;
+const otherPosts = blogEntries.filter((p) => p.slug !== entry.slug);
+
+// URL real de la imagen procesada por Astro, para el schema
+const blogImages = import.meta.glob<{ default: ImageMetadata }>("/src/content/blog/**/*.{jpeg,jpg,png,webp}", { eager: true });
+const imageKey = Object.keys(blogImages).find((k) => k.startsWith(`/src/content/blog/${entry.slug}/image`));
+const imageUrl = imageKey ? new URL(blogImages[imageKey].default.src, Astro.site).href : "https://armadoresmontevideo.uy/opengraph.jpg";
 const { Content } = await entry.render();
 
 const blogSchema = [
@@ -24,8 +30,8 @@ const blogSchema = [
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://armadoresmontevideo.uy/" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://armadoresmontevideo.uy/blog" },
-      { "@type": "ListItem", "position": 3, "name": entry.data.title, "item": `https://armadoresmontevideo.uy/blog/${entry.slug}` }
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://armadoresmontevideo.uy/blog/" },
+      { "@type": "ListItem", "position": 3, "name": entry.data.title, "item": `https://armadoresmontevideo.uy/blog/${entry.slug}/` }
     ]
   },
   {
@@ -35,11 +41,11 @@ const blogSchema = [
     "description": entry.data.description,
     "datePublished": entry.data.date.toISOString(),
     "dateModified": entry.data.date.toISOString(),
-    "image": `https://armadoresmontevideo.uy/blog/${entry.slug}/image.jpg`,
+    "image": imageUrl,
     "author": {
       "@type": "Organization",
       "name": "Armadores Montevideo",
-      "url": "https://armadoresmontevideo.uy"
+      "url": "https://armadoresmontevideo.uy/"
     },
     "publisher": {
       "@type": "Organization",
@@ -51,7 +57,7 @@ const blogSchema = [
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://armadoresmontevideo.uy/blog/${entry.slug}`
+      "@id": `https://armadoresmontevideo.uy/blog/${entry.slug}/`
     }
   }
 ];
@@ -79,6 +85,20 @@ const blogSchema = [
     <div class="mx-auto prose prose-lg mt-6 max-w-3xl">
       <Content />
     </div>
+    {otherPosts.length > 0 && (
+      <div class="mx-auto max-w-3xl mt-12">
+        <h2 class="text-2xl font-bold">Seguí leyendo</h2>
+        <ul class="mt-4 space-y-3">
+          {otherPosts.map((p) => (
+            <li>
+              <a href={`/blog/${p.slug}/`} class="text-indigo-600 hover:underline font-semibold">{p.data.title}</a>
+              <span class="block text-slate-600">{p.data.description}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6">¿Preferís que lo armemos nosotros? Mirá los <a href="/precios/" class="text-indigo-600 hover:underline">precios de armado de muebles</a>.</p>
+      </div>
+    )}
     <div class="text-center my-8">
       <a
         href="/blog/"
