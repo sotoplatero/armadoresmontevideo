@@ -20,7 +20,7 @@ Armamos cómodas de todo tipo y tamaño, cajoneras, zapateras y chifoniers. Trab
 | Cómodas y Cajoneras (6 o más cajones) | $ 1000 |
 | Zapateras | $ 650 |
 
-Precios orientativos: el precio final depende del modelo y la cantidad de cajones. Mandanos una foto por [WhatsApp](https://wa.me/59895881009) para el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Precios orientativos: el precio final depende del modelo y la cantidad de cajones. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) para el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
 
 ---
 
@@ -48,4 +48,4 @@ Sí, [roperos](/servicio/armado-placares-ropero/), [camas](/servicio/armado-jueg
 
 ## Contacto
 
-Mandanos una foto de la cómoda por [WhatsApp](https://wa.me/59895881009) y te respondemos con el precio. También podés usar la página de [contacto](/contacto/).
+Mandanos una foto de la cómoda por [WhatsApp](https://wa.me/59891961625) y te respondemos con el precio. También podés usar la página de [contacto](/contacto/).

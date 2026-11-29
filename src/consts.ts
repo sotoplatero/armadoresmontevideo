@@ -52,6 +52,9 @@ export interface Neighborhood {
   city?: string;
   // true si el traslado puede tener cargo adicional (zonas fuera de Montevideo).
   extraTravelCharge?: boolean;
+  // Título y descripción propios para buscadores (si faltan, se usa la plantilla).
+  seoTitle?: string;
+  seoDescription?: string;
   intro: string;
   context: string;
   highlights: string[];
@@ -215,6 +218,9 @@ export const neighborhoods: Neighborhood[] = [
     slug: "ciudad-de-la-costa",
     city: "Canelones",
     extraTravelCharge: true,
+    seoTitle: "Armador de Muebles a Domicilio en Ciudad de la Costa",
+    seoDescription:
+      "Armador de muebles a domicilio en Ciudad de la Costa: Solymar, Lagomar, El Pinar y Shangrilá. Roperos, camas y racks desde $350 más traslado. Cotizá gratis por WhatsApp.",
     intro:
       "Ciudad de la Costa —Solymar, Lagomar, El Pinar, Shangrilá y alrededores— es una de las zonas que más crece del área metropolitana, con casas nuevas y familias que se mudan desde Montevideo. Vamos hasta tu casa, armamos roperos, camas, comedores y racks, y te dejamos todo nivelado y funcionando.",
     context:

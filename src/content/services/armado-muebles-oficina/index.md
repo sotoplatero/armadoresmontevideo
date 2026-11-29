@@ -30,7 +30,7 @@ Trabajamos con cualquier marca y cantidad. Si tenés varios muebles, los armamos
 | Escritorios operativos y de hogar | $700 |
 | Escritorios gerenciales y de reunión | $1100 |
 
-Estos precios son orientativos: el precio final depende del modelo y la cantidad. Mandanos las fotos por [WhatsApp](https://wa.me/59895881009) y te hacemos un presupuesto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Estos precios son orientativos: el precio final depende del modelo y la cantidad. Mandanos las fotos por [WhatsApp](https://wa.me/59891961625) y te hacemos un presupuesto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
 
 ---
 
@@ -58,4 +58,4 @@ Sí, [roperos](/servicio/armado-placares-ropero/), [camas](/servicio/armado-jueg
 
 ## Contacto
 
-Mandanos fotos de los muebles por [WhatsApp](https://wa.me/59895881009) y te pasamos el presupuesto. También podés usar la página de [contacto](/contacto/).
+Mandanos fotos de los muebles por [WhatsApp](https://wa.me/59891961625) y te pasamos el presupuesto. También podés usar la página de [contacto](/contacto/).

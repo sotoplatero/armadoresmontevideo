@@ -22,8 +22,8 @@ const review = reviews[index % reviews.length];
 // Zonas fuera de Montevideo (ej. Ciudad de la Costa) declaran su ciudad/departamento.
 const city = barrio.city ?? "Montevideo";
 
-const title = `Armador de Muebles en ${barrio.name}, ${city}`;
-const description = `Armado de muebles a domicilio en ${barrio.name}, ${city}. Armamos roperos, camas, escritorios, racks y más. Llevamos las herramientas y damos garantía. Cotizá por WhatsApp.`;
+const title = barrio.seoTitle ?? `Armador de Muebles en ${barrio.name}, ${city}`;
+const description = barrio.seoDescription ?? `Armado de muebles a domicilio en ${barrio.name}, ${city}. Armamos roperos, camas, escritorios, racks y más. Llevamos las herramientas y damos garantía. Cotizá por WhatsApp.`;
 const whatsappMessage = `Hola, quisiera una cotización para armar un mueble en ${barrio.name}, ${city}.`;
 
 const nearbyBarrios = barrio.nearby
@@ -41,7 +41,7 @@ const faqItems = [
   },
   {
     q: `¿Cuánto cuesta armar un mueble en ${barrio.name}?`,
-    a: `El precio depende del tipo de mueble. Podés ver la lista completa en la página de precios y, para un valor exacto, mandanos una foto por WhatsApp sin compromiso.`,
+    a: `Como referencia, una silla cuesta $350, una cama o un rack de TV $700 y un placard desde $750${barrio.extraTravelCharge ? ", más el traslado según la zona" : ", con el traslado incluido"}. El precio exacto depende del modelo: mandanos una foto por WhatsApp y te lo confirmamos sin compromiso.`,
   },
 ];
 
@@ -123,8 +123,9 @@ const schema = [
 
       <h2>Precios del armado en {barrio.name}</h2>
       <p>
-        Los precios dependen del tipo de mueble. Podés ver la <a href="/precios/">lista completa de precios</a> y,
-        para un valor exacto, mandanos una foto por <a href="https://wa.me/59895881009" target="_blank" rel="noopener">WhatsApp</a>.
+        Como referencia, armar una silla cuesta $350, una mesa de luz $400, una cama o un rack de TV $700 y un placard desde $750.
+        Son precios orientativos que dependen del modelo: podés ver la <a href="/precios/">lista completa de precios</a> y,
+        para un valor exacto, mandanos una foto por <a href="https://wa.me/59891961625" target="_blank" rel="noopener">WhatsApp</a>.
         {barrio.extraTravelCharge
           ? "El traslado se cotiza según la zona y te lo confirmamos junto con el precio."
           : "El traslado dentro de Montevideo está incluido."}

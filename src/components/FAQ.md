@@ -40,7 +40,7 @@ Sí, puedes cambiar o cancelar tu cita con al menos 24 horas de anticipación si
 Aceptamos efectivo o transferencias por Prex. El pago se realiza una vez finalizado el trabajo a tu satisfacción.
 
 ### 11. ¿Cómo puedo programar un servicio de armado de muebles?
-Mandanos una foto del mueble por [WhatsApp](https://wa.me/59895881009) y te respondemos con el precio y la fecha más próxima disponible.
+Mandanos una foto del mueble por [WhatsApp](https://wa.me/59891961625) y te respondemos con el precio y la fecha más próxima disponible.
 
 ### 12. ¿Ofrecen servicios adicionales como desmontaje o reubicación de muebles?
 Sí, también ofrecemos servicios de desmontaje y reubicación de muebles. Estos servicios pueden ser solicitados al programar tu cita.
@@ -49,6 +49,6 @@ Sí, también ofrecemos servicios de desmontaje y reubicación de muebles. Estos
 Sí, todos nuestros técnicos están capacitados y tienen amplia experiencia en el armado de muebles de diferentes tipos y marcas.
 
 ### 14. ¿Cubren toda la ciudad?
-Sí, ofrecemos nuestros servicios en casi todos los barrios de Montevideo, con traslado incluido en el precio: [Pocitos](/armador-de-muebles-en-pocitos/), [Punta Carretas](/armador-de-muebles-en-punta-carretas/), [Cordón](/armador-de-muebles-en-cordon/), [Centro](/armador-de-muebles-en-centro/), [Buceo](/armador-de-muebles-en-buceo/), [Carrasco](/armador-de-muebles-en-carrasco/) y más. También llegamos a [Ciudad de la Costa](/armador-de-muebles-en-ciudad-de-la-costa/). Cualquier duda escribinos por [WhatsApp](https://wa.me/59895881009) o desde la página de [contacto](/contacto/).
+Sí, ofrecemos nuestros servicios en casi todos los barrios de Montevideo, con traslado incluido en el precio: [Pocitos](/armador-de-muebles-en-pocitos/), [Punta Carretas](/armador-de-muebles-en-punta-carretas/), [Cordón](/armador-de-muebles-en-cordon/), [Centro](/armador-de-muebles-en-centro/), [Buceo](/armador-de-muebles-en-buceo/), [Carrasco](/armador-de-muebles-en-carrasco/) y más. También llegamos a [Ciudad de la Costa](/armador-de-muebles-en-ciudad-de-la-costa/). Cualquier duda escribinos por [WhatsApp](https://wa.me/59891961625) o desde la página de [contacto](/contacto/).
 
 </div>

@@ -23,7 +23,7 @@ Trabajamos con roperos, placares, camas, comedores, escritorios, racks y bibliot
 
 ## ¿Cómo funciona?
 
-1. **Mandanos fotos** de los muebles por [WhatsApp](https://wa.me/59895881009) y contanos la fecha de la mudanza
+1. **Mandanos fotos** de los muebles por [WhatsApp](https://wa.me/59891961625) y contanos la fecha de la mudanza
 2. **Te cotizamos** el desarme, el armado o ambos, sin compromiso
 3. **Vamos antes de la mudanza** y dejamos todo desarmado y ordenado para el flete
 4. **Volvemos a armar** en tu nueva casa y verificamos que todo quede firme

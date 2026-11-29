@@ -27,7 +27,7 @@ Trabajamos con todo tipo de estanterías, racks, bibliotecas y muebles modulares
 |----------|--------|
 | Bibliotecas, racks y multiusos | $700 |
 
-Estos precios son orientativos: el precio final depende del modelo y tamaño del mueble. Mandanos una foto por [WhatsApp](https://wa.me/59895881009) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Estos precios son orientativos: el precio final depende del modelo y tamaño del mueble. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
 
 ---
 
@@ -55,4 +55,4 @@ Sí, también armamos [roperos](/servicio/armado-placares-ropero/), [camas](/ser
 
 ## Contacto
 
-Mandanos una foto del mueble por [WhatsApp](https://wa.me/59895881009) y te respondemos con el precio. También podés usar nuestra página de [contacto](/contacto/).
+Mandanos una foto del mueble por [WhatsApp](https://wa.me/59891961625) y te respondemos con el precio. También podés usar nuestra página de [contacto](/contacto/).
