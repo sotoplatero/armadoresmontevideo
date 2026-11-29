@@ -22,7 +22,9 @@ Llevamos las herramientas y seguimos las instrucciones del fabricante. Antes de 
 
 ---
 
-## Precios
+## ¿Cuánto cuesta armar un escritorio?
+
+Armar un escritorio a domicilio en Montevideo cuesta $700 si es componible, operativo o de hogar, y $1.100 si es gerencial o de reunión.
 
 | Artículo | Precio |
 |----------|--------|
@@ -34,6 +36,9 @@ Estos precios son orientativos: el precio final depende del modelo y tamaño del
 ---
 
 ## Preguntas Frecuentes
+
+**¿Cuánto cuesta armar un escritorio?**
+Armar un escritorio a domicilio en Montevideo cuesta $700 si es componible, operativo o de hogar, y $1.100 si es gerencial o de reunión. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto demora?**
 La mayoría los armamos en 1 a 2 horas.

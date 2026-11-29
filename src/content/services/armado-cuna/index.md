@@ -21,7 +21,9 @@ Llegamos con las herramientas, armamos la cuna siguiendo las instrucciones del f
 
 ---
 
-## Precios
+## ¿Cuánto cuesta armar una cuna?
+
+Armar una cuna a domicilio en Montevideo cuesta $700 si es estándar y $1.200 si es funcional o convertible.
 
 | Artículo | Precio |
 |----------|--------|
@@ -33,6 +35,9 @@ Estos precios son orientativos: el precio final depende del modelo de la cuna. M
 ---
 
 ## Preguntas Frecuentes
+
+**¿Cuánto cuesta armar una cuna?**
+Armar una cuna a domicilio en Montevideo cuesta $700 si es estándar y $1.200 si es funcional o convertible. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto tiempo lleva?**
 Entre 1 y 2 horas dependiendo del modelo.

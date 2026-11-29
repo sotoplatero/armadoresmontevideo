@@ -22,7 +22,9 @@ Trabajamos con todas las marcas. Llevamos las herramientas, seguimos las instruc
 
 ---
 
-## Precios
+## ¿Cuánto cuesta armar una cama?
+
+Armar una cama a domicilio en Montevideo cuesta $700 si es simple de 1 o 2 plazas, $1.100 una marinera o tricama, $1.200 una cucheta y $1.300 una multicama o cama funcional.
 
 | Artículo                          | Precio     |
 |-----------------------------------|-----------|
@@ -36,6 +38,9 @@ Estos precios son orientativos: el precio final depende del modelo y tamaño de 
 ---
 
 ## Preguntas Frecuentes
+
+**¿Cuánto cuesta armar una cama?**
+Armar una cama a domicilio en Montevideo cuesta $700 si es simple de 1 o 2 plazas, $1.100 una marinera o tricama, $1.200 una cucheta y $1.300 una multicama o cama funcional. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto tiempo demora el armado?**
 Una cama simple la armamos en aproximadamente 1 hora. Las marineras y cuchetas pueden llevar un poco más.

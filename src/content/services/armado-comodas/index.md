@@ -12,7 +12,9 @@ Armamos cómodas de todo tipo y tamaño, cajoneras, zapateras y chifoniers. Trab
 
 ---
 
-## Precios
+## ¿Cuánto cuesta armar una cómoda?
+
+Armar una cómoda o cajonera a domicilio en Montevideo cuesta $650 si tiene hasta 5 cajones y $1.000 si tiene 6 o más. Una zapatera sale $650.
 
 | Artículo | Precio |
 |---|---|
@@ -25,6 +27,9 @@ Precios orientativos: el precio final depende del modelo y la cantidad de cajone
 ---
 
 ## Preguntas Frecuentes
+
+**¿Cuánto cuesta armar una cómoda?**
+Armar una cómoda o cajonera a domicilio en Montevideo cuesta $650 si tiene hasta 5 cajones y $1.000 si tiene 6 o más. Una zapatera sale $650. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto demora el armado?**
 Una cómoda estándar la armamos en 1 a 2 horas.

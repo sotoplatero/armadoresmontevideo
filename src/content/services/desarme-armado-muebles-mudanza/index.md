@@ -1,8 +1,8 @@
 ---
 title: "Desarmador de Muebles para Mudanzas: Desarme y Armado en Montevideo"
-description: Desarmamos tus muebles antes de la mudanza y los volvemos a armar en tu nueva casa en Montevideo. Roperos, camas, comedores y más, con garantía. Cotizá por WhatsApp.
+description: "¿Buscás un desarmador de muebles en Montevideo? Desarmamos roperos, camas y comedores antes de la mudanza y los armamos en tu nueva casa. Con garantía. Cotizá por WhatsApp."
 menu: Desarme y Armado (Mudanzas)
-seoTitle: "Desarme y Armado de Muebles para Mudanzas en Montevideo"
+seoTitle: "Desarmador de Muebles en Montevideo: Desarme y Armado"
 updated: "2026-11-29"
 ---
 
@@ -30,13 +30,25 @@ Trabajamos con roperos, placares, camas, comedores, escritorios, racks y bibliot
 
 ---
 
-## Precios
+## Armado y desarmado de muebles sin mudanza
+
+No hace falta que te mudes para llamarnos. También desarmamos muebles cuando necesitás pasarlos de una habitación a otra, sacarlos por una puerta o una escalera angosta, guardarlos o entregarlos a quien te los compró. Podés contratar solo el desarme.
+
+---
+
+## ¿Cuánto cuesta desarmar y armar un mueble?
 
 El precio depende del tipo y la cantidad de muebles. Como referencia, el armado va [desde $350 por mueble](/precios/) y el desarme se cotiza aparte según la complejidad. Si contratás desarme y armado juntos, o varios muebles en la misma mudanza, hay descuento.
 
 ---
 
 ## Preguntas Frecuentes
+
+**¿Cuánto cobra un desarmador de muebles?**
+Depende del mueble y de cuántos sean. El armado va desde $350 por mueble y el desarme se cotiza aparte según la complejidad; mandanos fotos por WhatsApp y te pasamos el precio sin compromiso.
+
+**¿Desarman muebles aunque no me mude?**
+Sí. Podés contratar solo el desarme, por ejemplo para cambiar un ropero de habitación, guardarlo o venderlo.
 
 **¿Hacen el traslado de los muebles?**
 No, el flete lo contratás por tu cuenta. Nosotros nos encargamos de que los muebles lleguen desarmados y protegidos, y de armarlos en destino.
@@ -49,3 +61,12 @@ Lo revisamos al armarlo y te avisamos antes de continuar. Muchos daños menores 
 
 **¿Se pierden tornillos o herrajes?**
 No. Al desarmar, guardamos la tornillería de cada mueble por separado, etiquetada, para que el armado en destino sea rápido y completo.
+
+**¿Tienen garantía?**
+Sí, 30 días. Si algo no queda bien después del armado, volvemos sin costo.
+
+---
+
+## Contacto
+
+Mandanos fotos de los muebles por [WhatsApp](https://wa.me/59891961625) y te pasamos el precio. También podés escribirnos desde la página de [contacto](/contacto/).

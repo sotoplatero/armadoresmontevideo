@@ -21,7 +21,9 @@ Armamos racks, centros de entretenimiento, muebles con estantes y cualquier mueb
 
 ---
 
-## Precios
+## ¿Cuánto cuesta armar un rack para TV?
+
+Armar un rack o centro de entretenimiento a domicilio en Montevideo cuesta $700 como referencia.
 
 | Artículo | Precio |
 |----------|--------|
@@ -32,6 +34,9 @@ Estos precios son orientativos: el precio final depende del modelo y tamaño del
 ---
 
 ## Preguntas Frecuentes
+
+**¿Cuánto cuesta armar un rack para TV?**
+Armar un rack o centro de entretenimiento a domicilio en Montevideo cuesta $700 como referencia. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto demora?**
 Un rack estándar lo armamos en 1 a 2 horas.
