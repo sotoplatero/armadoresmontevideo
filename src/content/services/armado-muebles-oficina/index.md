@@ -1,7 +1,9 @@
 ---
 title: Armador y Montaje de Muebles de Oficina en Montevideo
-description: Montaje profesional de muebles de oficina en Montevideo. Ensamblaje de escritorios, sillas, gabinetes y más. Reserva tu cita hoy y optimiza tu espacio de trabajo.
+description: "Armamos los muebles de tu oficina en Montevideo: sillas desde $350 y escritorios desde $700. Puestos de trabajo, gabinetes y estanterías. Cotizá por WhatsApp."
 menu: Armado de Muebles de Oficina
+seoTitle: "Armado de Muebles de Oficina en Montevideo · Desde $350"
+updated: "2026-11-29"
 ---
 
 Si estás equipando una oficina o tu espacio de trabajo en casa, nosotros nos encargamos del armado. Vamos a tu oficina en Montevideo y dejamos todo listo: escritorios, sillas, estanterías, archivadores, mesas de reunión.

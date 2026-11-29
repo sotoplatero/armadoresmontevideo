@@ -1,7 +1,9 @@
 ---
 title: Armador de Escritorios de Computadoras en Montevideo
-description: Armado profesional de escritorios de computadoras en Montevideo. Servicio de montaje seguro y eficiente. Reserva tu cita hoy y disfruta de tu escritorio perfectamente ensamblado y funcional.
+description: "Armamos tu escritorio a domicilio en Montevideo desde $700: de computadora, gamer, operativos y gerenciales. Traslado y garantía de 30 días incluidos. Cotizá por WhatsApp."
 menu: Armado de Escritorios
+seoTitle: "Armador de Escritorios en Montevideo · Desde $700"
+updated: "2026-11-29"
 ---
 
 ¿Compraste un escritorio y no querés complicarte armándolo? Nosotros vamos a tu casa u oficina en Montevideo y lo dejamos listo. Armamos escritorios simples, en L, gaming, con cajonera y estaciones de trabajo.

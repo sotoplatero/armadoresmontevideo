@@ -1,7 +1,9 @@
 ---
 title: Armador de Cunas en Montevideo
-description: Servicio profesional de armado de cunas a domicilio en Montevideo. Montaje seguro y eficiente con garantía de satisfacción. Reserva tu cita hoy y asegúrate de que la cuna de tu bebé quede perfectamente ensamblada.
+description: "Armamos la cuna de tu bebé a domicilio en Montevideo desde $700. Estándar, funcionales y convertibles, firmes y seguras. Con garantía de 30 días. Cotizá por WhatsApp."
 menu: Armado de Cunas
+seoTitle: "Armador de Cunas en Montevideo · Desde $700"
+updated: "2026-11-29"
 ---
 
 Armar una cuna puede ser más complicado de lo que parece, y cuando se trata de la seguridad de tu bebé, no da para improvisar. Nosotros nos encargamos del armado a domicilio en Montevideo.

@@ -71,7 +71,15 @@ const resolvedImageWithDomain = new URL(
 ).toString();
 
 let { title, description, schema } = Astro.props;
-title = !!title ? title + " | " + "Armadores Montevideo" : SITE.TITLE
+// El sufijo de marca solo se agrega si el título completo entra en ~60 caracteres;
+// si no, Google lo trunca y se pierde la parte útil (precio, zona).
+const BRAND_SUFFIX = " | Armadores Montevideo";
+const MAX_TITLE_LENGTH = 60;
+if (!title) {
+  title = SITE.TITLE;
+} else if ((title + BRAND_SUFFIX).length <= MAX_TITLE_LENGTH) {
+  title = title + BRAND_SUFFIX;
+}
 description = description || SITE.DESCRIPTION
 ---
 

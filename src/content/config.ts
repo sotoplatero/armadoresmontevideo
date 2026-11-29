@@ -5,7 +5,12 @@ import { z, defineCollection } from 'astro:content';
 const blog = defineCollection({
   schema: z.object({
     title: z.string(),
+    // Título corto para la etiqueta <title> (el `title` se usa como H1).
+    seoTitle: z.string().optional(),
+    description: z.string(),
     date: z.string().transform(str => new Date(str)),
+    // Fecha de última edición real del contenido (dateModified y lastmod del sitemap).
+    updated: z.string().transform(str => new Date(str)).optional(),
     category: z.string(),
   }),
 });
@@ -16,6 +21,10 @@ const services = defineCollection({
     title: z.string(),
     description: z.string(),
     menu: z.string(),
+    // Título corto para la etiqueta <title> (el `title` se usa como H1).
+    seoTitle: z.string().optional(),
+    // Fecha de última edición real del contenido (lastmod del sitemap).
+    updated: z.string().optional(),
   }),
 });
 

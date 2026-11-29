@@ -1,7 +1,9 @@
 ---
-title: Servicio Profesional de Armado de Racks y Muebles para TV en Montevideo
-description: Armado profesional de racks y muebles para TV en Montevideo. Montaje seguro y eficiente. Reserva tu cita hoy y disfruta de tu centro de entretenimiento perfectamente ensamblado.
+title: "Armado de Racks y Muebles para TV en Montevideo"
+description: "Armamos tu rack o mueble para TV a domicilio en Montevideo desde $700. También instalamos el soporte de la TV en la pared. Con garantía de 30 días. Cotizá por WhatsApp."
 menu: Montaje de Rack para TV
+seoTitle: "Armado de Rack para TV en Montevideo · Desde $700"
+updated: "2026-11-29"
 ---
 
 ¿Compraste un rack o mueble para TV y necesitás que alguien lo arme? Nosotros vamos a tu casa en Montevideo y lo dejamos listo. También podemos [instalar el soporte de la TV en la pared](/servicio/instalacion-soporte-tv-pared/) si lo necesitás.

@@ -3,6 +3,7 @@ title: "Mantenimiento y Cuidado de tus Muebles Armados: Guía Completa"
 description:  Aprende los mejores consejos para el mantenimiento y cuidado de tus muebles armados. Mantén tus muebles en perfecto estado con esta guía práctica y fácil de seguir.
 date: "2024-06-22"
 category: "tips"
+seoTitle: "Mantenimiento y Cuidado de Muebles Armados: Guía Completa"
 ---
 
 ## Introducción

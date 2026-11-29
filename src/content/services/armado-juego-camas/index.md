@@ -1,7 +1,9 @@
 ---
-title: Armador de Camas y Accesorios
-description: Servicio profesional de armado de camas, marineras, tricamas y accesorios a domicilio en Montevideo. Montaje seguro y eficiente con garantía. Reserva tu cita hoy y disfruta de tus muebles perfectamente ensamblados.
+title: "Armador de Camas en Montevideo"
+description: "Armamos tu cama a domicilio en Montevideo desde $700: 1 y 2 plazas, marineras, tricamas y cuchetas. Traslado y garantía de 30 días incluidos. Cotizá por WhatsApp."
 menu: Armado de Camas
+seoTitle: "Armador de Camas en Montevideo · Desde $700"
+updated: "2026-11-29"
 ---
 
 ¿Compraste una cama y necesitás que alguien la arme? Nosotros vamos a tu casa en Montevideo y nos encargamos de todo. Armamos camas simples, marineras, tricamas, cuchetas y accesorios como respaldos y mesas de luz.
