@@ -3,6 +3,7 @@ title: "Armador de Roperos y Placares en Montevideo"
 seoTitle: "Armador de Roperos y Placares en Montevideo · Desde $750"
 description: "Armamos tu ropero o placard a domicilio en Montevideo desde $750: 2 puertas $750, 4 puertas $1.050, corredizos desde $1.100. En el día y con garantía. Cotizá por WhatsApp."
 menu: Armado de Roperos/Placard
+priceLabel: "desde $750"
 updated: "2026-11-29"
 ---
 

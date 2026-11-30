@@ -245,3 +245,45 @@ export const neighborhoods: Neighborhood[] = [
   },
 ];
 
+
+// Preguntas frecuentes de la home. Es la única fuente: de acá salen el acordeón
+// visible y el schema FAQPage, así que nunca se desalinean.
+// `a` admite HTML (enlaces internos); el schema lo recibe sin etiquetas.
+export const homeFaqs: { q: string; a: string }[] = [
+  {
+    q: "¿Cuánto cuesta armar un mueble?",
+    a: 'Desde $350 (una silla) hasta $1.800 (un placard grande). Como referencia: una mesa de luz $400, una cama $700, un rack de TV $700 y un placard de 4 puertas $1.050. Son precios orientativos que dependen del modelo: mirá la <a href="/precios/">tabla completa de precios</a> o mandanos una foto y te confirmamos el precio exacto gratis.',
+  },
+  {
+    q: "¿Pueden venir el mismo día?",
+    a: "Sí, según disponibilidad vamos el mismo día y sin recargo por urgencia. Escribinos temprano por WhatsApp y coordinamos.",
+  },
+  {
+    q: "¿Qué muebles arman?",
+    a: 'Roperos y placares, camas y cuchetas, cunas, cómodas, escritorios, comedores, racks, estanterías y muebles de cocina, baño y oficina, de cualquier marca. También <a href="/servicio/instalacion-soporte-tv-pared/">instalamos soportes de TV</a> y hacemos <a href="/servicio/desarme-armado-muebles-mudanza/">desarme y armado para mudanzas</a>.',
+  },
+  {
+    q: "¿Cuánto tardan en armar un mueble?",
+    a: "Un mueble sencillo lleva entre 30 minutos y 1 hora. Los más grandes, como un placard de varias puertas, pueden llevar varias horas. Te damos el tiempo estimado junto con el precio.",
+  },
+  {
+    q: "¿Tengo que tener herramientas?",
+    a: "No. Llegamos con todas las herramientas y, al terminar, dejamos el lugar limpio y ordenado.",
+  },
+  {
+    q: "¿Qué pasa si falta una pieza o el mueble viene fallado?",
+    a: "Te avisamos en el momento, antes de seguir, para que puedas reclamarle al vendedor. Cuando llega la pieza, volvemos a terminar el armado.",
+  },
+  {
+    q: "¿Tienen garantía?",
+    a: "Sí, 30 días. Si algo del armado no queda bien, volvemos y lo arreglamos sin costo.",
+  },
+  {
+    q: "¿Cómo se paga?",
+    a: "En efectivo o por Prex, al final: recién cuando el mueble está armado y lo revisaste.",
+  },
+  {
+    q: "¿A qué barrios van?",
+    a: 'A casi todos los barrios de Montevideo, con el traslado incluido en el precio: <a href="/armador-de-muebles-en-pocitos/">Pocitos</a>, <a href="/armador-de-muebles-en-punta-carretas/">Punta Carretas</a>, <a href="/armador-de-muebles-en-cordon/">Cordón</a>, <a href="/armador-de-muebles-en-centro/">Centro</a>, <a href="/armador-de-muebles-en-buceo/">Buceo</a>, <a href="/armador-de-muebles-en-carrasco/">Carrasco</a> y más. También llegamos a <a href="/armador-de-muebles-en-ciudad-de-la-costa/">Ciudad de la Costa</a>.',
+  },
+];

@@ -2,6 +2,7 @@
 title: "Armado de Racks y Muebles para TV en Montevideo"
 description: "Armamos tu rack o mueble para TV a domicilio en Montevideo desde $700. También instalamos el soporte de la TV en la pared. Con garantía de 30 días. Cotizá por WhatsApp."
 menu: Montaje de Rack para TV
+priceLabel: "desde $700"
 seoTitle: "Armado de Rack para TV en Montevideo · Desde $700"
 updated: "2026-11-29"
 ---

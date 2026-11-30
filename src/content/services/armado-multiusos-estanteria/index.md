@@ -2,6 +2,7 @@
 title: Armador de Muebles Multiusos y Libreros en Montevideo
 description: "Armamos tu estantería, biblioteca o mueble multiuso a domicilio en Montevideo desde $700. Nivelados y fijados a la pared, con garantía de 30 días. Cotizá por WhatsApp."
 menu: Armado de Estanterías
+priceLabel: "desde $700"
 seoTitle: "Armado de Estanterías y Bibliotecas en Montevideo · $700"
 updated: "2026-11-29"
 ---

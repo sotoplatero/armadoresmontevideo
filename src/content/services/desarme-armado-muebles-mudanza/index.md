@@ -2,6 +2,7 @@
 title: "Desarmador de Muebles para Mudanzas: Desarme y Armado en Montevideo"
 description: "¿Buscás un desarmador de muebles en Montevideo? Desarmamos roperos, camas y comedores antes de la mudanza y los armamos en tu nueva casa. Con garantía. Cotizá por WhatsApp."
 menu: Desarme y Armado (Mudanzas)
+priceLabel: "Precio por foto"
 seoTitle: "Desarmador de Muebles en Montevideo: Desarme y Armado"
 updated: "2026-11-29"
 ---

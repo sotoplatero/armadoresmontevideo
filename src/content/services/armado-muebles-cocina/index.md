@@ -2,6 +2,7 @@
 title: Armador de Muebles de Cocina en Montevideo
 description: "Armamos tus muebles de cocina a domicilio en Montevideo desde $600 por módulo: bajomesadas, aéreos y alacenas, nivelados y fijados. Con garantía. Cotizá por WhatsApp."
 menu: Armado de Muebles de Cocina
+priceLabel: "$600 por módulo"
 seoTitle: "Armador de Muebles de Cocina en Montevideo · $600 el módulo"
 updated: "2026-11-29"
 ---

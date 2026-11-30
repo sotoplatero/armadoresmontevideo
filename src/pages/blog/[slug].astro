@@ -52,7 +52,7 @@ const blogSchema = [
       "name": "Armadores Montevideo",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://armadoresmontevideo.uy/android-chrome-192x192.png"
+        "url": "https://armadoresmontevideo.uy/favicons/icon-512.png"
       }
     },
     "mainEntityOfPage": {
@@ -66,11 +66,11 @@ const blogSchema = [
 <Layout title={entry.data.seoTitle ?? entry.data.title} description={entry.data.description} schema={blogSchema}>
   <Container>
     <div class="mx-auto max-w-3xl mt-14 mb-8">
-      <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
+      <span class="text-accent-dark uppercase tracking-wider text-sm font-medium">
         {entry.data.category}
       </span>
       <h1
-        class="text-4xl lg:text-5xl font-bold lg:tracking-tight mt-1 lg:leading-tight">
+        class="text-4xl lg:text-5xl font-extrabold lg:tracking-tight mt-1 lg:leading-tight">
         {entry.data.title}
       </h1>
       <div class="flex gap-2 mt-3 items-center flex-wrap md:flex-nowrap">
@@ -91,18 +91,18 @@ const blogSchema = [
         <ul class="mt-4 space-y-3">
           {otherPosts.map((p) => (
             <li>
-              <a href={`/blog/${p.slug}/`} class="text-indigo-600 hover:underline font-semibold">{p.data.title}</a>
+              <a href={`/blog/${p.slug}/`} class="text-brand underline decoration-accent decoration-2 underline-offset-4 hover:decoration-brand font-semibold">{p.data.title}</a>
               <span class="block text-slate-600">{p.data.description}</span>
             </li>
           ))}
         </ul>
-        <p class="mt-6">¿Preferís que lo armemos nosotros? Mirá los <a href="/precios/" class="text-indigo-600 hover:underline">precios de armado de muebles</a>.</p>
+        <p class="mt-6">¿Preferís que lo armemos nosotros? Mirá los <a href="/precios/" class="text-brand underline decoration-accent decoration-2 underline-offset-4 hover:decoration-brand">precios de armado de muebles</a>.</p>
       </div>
     )}
     <div class="text-center my-8">
       <a
         href="/blog/"
-        class="bg-gray-100 px-5 py-3 rounded-md hover:bg-gray-200 transition inline-block"
+        class="bg-white border border-slate-200 px-5 py-3 rounded-lg hover:border-accent transition inline-block"
         >Artículos &rarr;</a
       >
     </div>

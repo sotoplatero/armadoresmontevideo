@@ -2,6 +2,7 @@
 title: Armador y Montaje de Muebles de Baño en Montevideo
 description: "Armamos y fijamos a la pared tu mueble de baño en Montevideo: vanitorys, botiquines y muebles con espejo. Llevamos las herramientas y damos garantía. Cotizá por WhatsApp."
 menu: Armado de Muebles de Baño
+priceLabel: "Precio por foto"
 seoTitle: "Armado y Montaje de Muebles de Baño en Montevideo"
 updated: "2026-11-29"
 ---

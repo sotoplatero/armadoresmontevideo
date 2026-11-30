@@ -25,6 +25,8 @@ const services = defineCollection({
     seoTitle: z.string().optional(),
     // Fecha de última edición real del contenido (lastmod del sitemap).
     updated: z.string().optional(),
+    // Precio de referencia que se muestra en la grilla de servicios de la home.
+    priceLabel: z.string().optional(),
   }),
 });
 

@@ -1,34 +1,184 @@
 ---
-// @ts-ignore
-import { Icon } from "astro-icon/components";
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import FormatImage from '@components/FormatImage.astro'
 import Sectionhead from "@components/sectionhead.astro";
+
+interface Props {
+  // Versión de la home: banda a todo el ancho con piezas sin tarjeta.
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const services = await getCollection('services')
 
+const serviceImages = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/content/services/**/*.{jpeg,jpg,png,webp}",
+  { eager: true }
+);
+const imageFor = (slug: string) => {
+  const key = Object.keys(serviceImages).find((p) => p.startsWith(`/src/content/services/${slug}/image`));
+  return key ? serviceImages[key].default : null;
+};
+
+// Orden por demanda real en Google Search Console (clics de los últimos 3 meses):
+// los dos primeros son las piezas grandes; el resto sigue en orden alfabético.
+const FIRST = ["instalacion-soporte-tv-pared", "armado-placares-ropero", "armado-rack-tv", "desarme-armado-muebles-mudanza"];
+const ordered = [
+  ...FIRST.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean),
+  ...services
+    .filter((s) => !FIRST.includes(s.slug))
+    .sort((a, b) => a.data.menu.localeCompare(b.data.menu, "es")),
+];
+// "Armado de Cunas" → "Cunas": el título de la sección ya dice "armamos".
+const shortName = (menu: string) => menu.replace(/^Armado de /, "");
+const WHATSAPP_OTHER = `https://wa.me/59891961625?text=${encodeURIComponent("Hola, no encuentro mi mueble en la lista de servicios. ¿Pueden armarlo?")}`;
 ---
 
-<Sectionhead>
-  <Fragment slot="title" class="text-center">
-    Servicios
-  </Fragment>
-  <Fragment slot="desc">
-    Montaje Experto de Muebles para Hogares y Oficinas en Montevideo
-  </Fragment>
-</Sectionhead>
+{compact ? (
+  <!-- Banda a todo el ancho de la ventana con los bordes en diagonal, como el corte de la A del logo. -->
+  <section class="servicios relative ml-[calc(50%-50vw)] w-screen bg-brand text-white" aria-labelledby="servicios-titulo">
+    <div class="mx-auto max-w-screen-xl px-5 servicios-inner">
+      <div class="max-w-2xl">
+        <h2 id="servicios-titulo" class="text-4xl lg:text-5xl font-extrabold lg:tracking-tight">¿Qué muebles armamos?</h2>
+        <p class="mt-4 text-lg text-slate-300">Elegí el tuyo para ver el precio y cómo trabajamos.</p>
+      </div>
 
-<div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-16">
-  {
-    services.map((item) => (
-      <a href={`/servicio/${item.slug}/`}>
-        <div class="aspect-video object-cover rounded-md">
-            <FormatImage src={`/src/content/services/${item.slug}/image`} alt={item.data.title}/>
-        </div>
-        <div>
-          <h3 class="font-semibold text-lg text-center mt-4">{item.data.menu}</h3>{" "}
-          {/* <p class="text-slate-500 mt-2 leading-relaxed">{data.description}</p> */}
-        </div>
-      </a>
-    ))
+      <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-4 md:gap-x-6 md:gap-y-12">
+        {ordered.map((item, i) => {
+          const img = imageFor(item.slug);
+          const featured = i < 2;
+          return (
+            <li class:list={[featured && "col-span-2"]}>
+              <a href={`/servicio/${item.slug}/`} class="pieza group block">
+                <span class="pieza-foto block overflow-hidden">
+                  {img && (
+                    <Image
+                      src={img}
+                      alt=""
+                      width={featured ? 1000 : 560}
+                      height={featured ? 625 : 420}
+                      loading={i < 4 ? "eager" : "lazy"}
+                      class:list={["pieza-img w-full object-cover", featured ? "aspect-[16/10]" : "aspect-[4/3]"]}
+                    />
+                  )}
+                </span>
+                <span class="pieza-barra mt-4 block" aria-hidden="true"></span>
+                <span class:list={["mt-3 block font-extrabold leading-tight text-white", featured ? "text-2xl md:text-3xl" : "text-base md:text-lg"]}>
+                  {shortName(item.data.menu)}
+                </span>
+                {item.data.priceLabel && (
+                  <span class:list={["mt-1 block text-slate-300", featured ? "text-base" : "text-sm"]}>{item.data.priceLabel}</span>
+                )}
+              </a>
+            </li>
+          );
+        })}
+        <li class="flex flex-col justify-end">
+          <a
+            href={WHATSAPP_OTHER}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="whatsapp-otro-mueble"
+            class="pieza-otro group block">
+            <span class="pieza-barra pieza-barra--fija block" aria-hidden="true"></span>
+            <span class="mt-3 block text-base font-extrabold leading-tight text-white md:text-lg">¿No ves tu mueble?</span>
+            <span class="mt-1 block text-sm font-bold text-accent underline decoration-2 underline-offset-4 group-hover:decoration-white">
+              Mandanos una foto &rarr;
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+) : (
+  <Fragment>
+    <Sectionhead>
+      <Fragment slot="title" class="text-center">
+        Servicios
+      </Fragment>
+      <Fragment slot="desc">
+        Armado de muebles a domicilio para hogares y oficinas en Montevideo
+      </Fragment>
+    </Sectionhead>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-16">
+      {
+        services.map((item) => (
+          <a href={`/servicio/${item.slug}/`}>
+            <div class="aspect-video object-cover rounded-md">
+                <FormatImage src={`/src/content/services/${item.slug}/image`} alt={item.data.title}/>
+            </div>
+            <div>
+              <h3 class="font-semibold text-lg text-center mt-4">{item.data.menu}</h3>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </Fragment>
+)}
+
+<style>
+  /* Los bordes de la banda se cortan en diagonal: la misma inclinación que las patas de la A del logo. */
+  .servicios {
+    --corte: clamp(14px, 2.4vw, 36px);
+    clip-path: polygon(0 var(--corte), 100% 0, 100% calc(100% - var(--corte)), 0 100%);
   }
-</div>
+  .servicios-inner {
+    padding-top: calc(var(--corte) + 3.5rem);
+    padding-bottom: calc(var(--corte) + 3.5rem);
+  }
+
+  /* Cada pieza tiene una esquina inferior derecha cortada, como una tabla recién habilitada. */
+  .pieza-foto {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+  }
+  .pieza-img {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* La barra ámbar es el travesaño de la A: crece hasta ocupar todo el ancho de la pieza. */
+  .pieza-barra {
+    height: 6px;
+    width: 44px;
+    background: #f59e0b;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .pieza-barra--fija {
+    width: 44px;
+  }
+
+  .pieza:hover .pieza-img,
+  .pieza:focus-visible .pieza-img {
+    transform: scale(1.045);
+  }
+  .pieza:hover .pieza-barra,
+  .pieza:focus-visible .pieza-barra {
+    width: 100%;
+  }
+
+  .pieza:focus-visible,
+  .pieza-otro:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 6px;
+  }
+
+  /* Selección de texto con los colores de la marca dentro de la banda. */
+  .servicios ::selection {
+    background: #f59e0b;
+    color: #192c3d;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pieza-img,
+    .pieza-barra {
+      transition: none;
+    }
+    .pieza:hover .pieza-img,
+    .pieza:focus-visible .pieza-img {
+      transform: none;
+    }
+  }
+</style>

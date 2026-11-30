@@ -3,8 +3,7 @@ import { SEO } from "astro-seo";
 import Footer from "@components/footer.astro";
 import Navbar from "@components/navbar/navbar.astro";
 import FloatingWhatsapp from "@components/ui/FloatingWhatsapp.astro";
-import "@fontsource-variable/inter/index.css";
-import '@fontsource-variable/inter';
+import "@fontsource-variable/manrope";
 import { SITE, PROFILES  } from '../consts';
 import Cta from "@components/cta.astro";
 
@@ -14,6 +13,8 @@ export interface Props {
   title: string;
   description?: string;
   schema?: Record<string, any>;
+  // Mensaje precargado del botón flotante de WhatsApp (ej. el servicio de la página).
+  whatsappMessage?: string;
 }
 
 // Canonical siempre con barra final para no dividir señales entre /pagina y /pagina/
@@ -28,6 +29,7 @@ const localBusinessSchema = {
   "@type": "LocalBusiness",
   "name": "Armadores Montevideo",
   "image": "https://armadoresmontevideo.uy/opengraph.jpg",
+  "logo": "https://armadoresmontevideo.uy/favicons/icon-512.png",
   "description": "Servicio profesional de armado de muebles a domicilio en Montevideo. Montaje de roperos, camas, escritorios, estanterías y más.",
   "@id": "https://armadoresmontevideo.uy/#organization",
   "url": "https://armadoresmontevideo.uy",
@@ -70,7 +72,7 @@ const resolvedImageWithDomain = new URL(
   Astro.site
 ).toString();
 
-let { title, description, schema } = Astro.props;
+let { title, description, schema, whatsappMessage } = Astro.props;
 // El sufijo de marca solo se agrega si el título completo entra en ~60 caracteres;
 // si no, Google lo trunca y se pierde la parte útil (precio, zona).
 const BRAND_SUFFIX = " | Armadores Montevideo";
@@ -88,7 +90,11 @@ description = description || SITE.DESCRIPTION
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicons/site.webmanifest" />
+    <meta name="theme-color" content="#192C3D" />
 
     <meta name="generator" content={Astro.generator} />
 
@@ -128,11 +134,14 @@ description = description || SITE.DESCRIPTION
     )}
     <script defer src="https://umami.volttus.com/script.js" data-website-id="bf5bf57d-bfa3-4f12-bd45-779fce3715c2"></script>
   </head>
-  <body class="overflow-x-hidden">
+  <body class="overflow-x-hidden bg-canvas text-brand">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">Saltar al contenido</a>
     <Navbar />
-    <slot />
+    <main id="contenido">
+      <slot />
+    </main>
     <Footer />
-    <FloatingWhatsapp />
+    <FloatingWhatsapp message={whatsappMessage} />
     <style is:global>
       /* Improve Page speed */
       /* https://css-tricks.com/almanac/properties/c/content-visibility/ */

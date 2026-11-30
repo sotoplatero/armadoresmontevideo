@@ -1,0 +1,33 @@
+---
+import { homeFaqs } from "../consts";
+---
+
+<div class="max-w-3xl mx-auto">
+  <h2 class="text-3xl lg:text-4xl font-extrabold lg:tracking-tight text-center">
+    Preguntas frecuentes
+  </h2>
+  <div class="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+    {homeFaqs.map((faq) => (
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
+          {faq.q}
+          <svg
+            class="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <p class="faq-answer pb-5 leading-relaxed text-slate-600" set:html={faq.a} />
+      </details>
+    ))}
+  </div>
+</div>
+
+<style is:global>
+  .faq-answer a {
+    @apply font-semibold text-brand underline decoration-accent decoration-2 underline-offset-4;
+  }
+</style>

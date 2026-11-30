@@ -2,6 +2,7 @@
 title: Armador de Cunas en Montevideo
 description: "Armamos la cuna de tu bebé a domicilio en Montevideo desde $700. Estándar, funcionales y convertibles, firmes y seguras. Con garantía de 30 días. Cotizá por WhatsApp."
 menu: Armado de Cunas
+priceLabel: "desde $700"
 seoTitle: "Armador de Cunas en Montevideo · Desde $700"
 updated: "2026-11-29"
 ---

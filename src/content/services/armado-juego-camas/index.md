@@ -2,6 +2,7 @@
 title: "Armador de Camas en Montevideo"
 description: "Armamos tu cama a domicilio en Montevideo desde $700: 1 y 2 plazas, marineras, tricamas y cuchetas. Traslado y garantía de 30 días incluidos. Cotizá por WhatsApp."
 menu: Armado de Camas
+priceLabel: "desde $700"
 seoTitle: "Armador de Camas en Montevideo · Desde $700"
 updated: "2026-11-29"
 ---

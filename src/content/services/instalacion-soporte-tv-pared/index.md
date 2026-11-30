@@ -2,6 +2,7 @@
 title: Instalación de Soporte de TV en Montevideo
 description: "Instalamos el soporte y colgamos tu TV en la pared a domicilio en Montevideo por $800. Soportes fijos, inclinables y articulados, en ladrillo, hormigón o durlock. Cotizá por WhatsApp."
 menu: Instalación de Soporte de TV
+priceLabel: "$800"
 updated: "2026-11-29"
 seoTitle: "Instalación de Soporte de TV a Domicilio en Montevideo · $800"
 ---

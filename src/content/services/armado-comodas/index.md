@@ -2,6 +2,7 @@
 title: Armador de Cómodas en Montevideo
 description: "Armamos tu cómoda, cajonera o zapatera a domicilio en Montevideo desde $650. Cajones alineados, traslado y garantía de 30 días incluidos. Cotizá por WhatsApp."
 menu: Armado de Cómodas
+priceLabel: "desde $650"
 seoTitle: "Armador de Cómodas en Montevideo · Desde $650"
 updated: "2026-11-29"
 ---

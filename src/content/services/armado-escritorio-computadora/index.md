@@ -2,6 +2,7 @@
 title: Armador de Escritorios de Computadoras en Montevideo
 description: "Armamos tu escritorio a domicilio en Montevideo desde $700: de computadora, gamer, operativos y gerenciales. Traslado y garantía de 30 días incluidos. Cotizá por WhatsApp."
 menu: Armado de Escritorios
+priceLabel: "desde $700"
 seoTitle: "Armador de Escritorios en Montevideo · Desde $700"
 updated: "2026-11-29"
 ---

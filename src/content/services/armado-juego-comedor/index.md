@@ -2,6 +2,7 @@
 title: Armador de Juegos de Comedor en Montevideo
 description: "Armamos tu juego de comedor a domicilio en Montevideo: desayunadores desde $700 y comedores de 4 sillas desde $1.000. Con garantía de 30 días. Cotizá por WhatsApp."
 menu: Armado de Juego de Comedor
+priceLabel: "desde $700"
 seoTitle: "Armador de Juegos de Comedor en Montevideo · Desde $700"
 updated: "2026-11-29"
 ---

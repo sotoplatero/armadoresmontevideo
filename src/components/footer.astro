@@ -6,41 +6,42 @@ import { neighborhoods } from "../consts";
 const services = await getCollection("services");
 ---
 
-<footer class="py-14 bg-slate-100 border-t border-slate-100 mt-16">
+<footer class="py-14 bg-brand text-slate-300 mt-16">
   <div class="max-w-screen-xl mx-auto px-5">
     <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-16">
       <div class="flex flex-col col-span-2">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1635.9951328746324!2d-56.21224656105294!3d-34.9066937935711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f7f84716a0411%3A0x6d499049aebda667!2sCalle%20Perez%20Castellano%20%26%20Cerrito%2C%2011000%20Montevideo%2C%20Departamento%20de%20Montevideo%2C%20Uruguay!5e0!3m2!1sen!2sca!4v1731026315567!5m2!1sen!2sca"
+          title="Mapa con la ubicación de Armadores Montevideo"
           class="w-full h-52"
           style="border:0;"
           allowfullscreen=""
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"></iframe>
         <div>
-          <h3 class="font-medium text-sm text-slate-800">Armador de muebles por barrio</h3>
-          <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 leading-5">
+          <h3 class="font-medium text-sm text-white">Armador de muebles por barrio</h3>
+          <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-300 leading-5">
             {neighborhoods.map((b) => (
-              <a href={`/armador-de-muebles-en-${b.slug}/`} class="hover:text-indigo-600">{b.name}</a>
+              <a href={`/armador-de-muebles-en-${b.slug}/`} class="inline-block py-1.5 hover:text-accent">{b.name}</a>
             ))}
           </div>
         </div>
       </div>
       <div>
-        <h3 class="font-medium text-sm text-slate-800">Empresa</h3>
-        <div class="flex flex-col mt-3 text-sm text-slate-600 space-y-3">
-          <a href="/servicios/" class="hover:text-indigo-600"> Servicios </a>
-          <a href="/precios/" class="hover:text-indigo-600"> Precios </a>
-          <a href="/nosotros/" class="hover:text-indigo-600"> Nosotros </a>
-          <a href="/blog/" class="hover:text-indigo-600"> Blog </a>
-          <a href="/contacto/" class="hover:text-indigo-600"> Contacto </a>
-          <a href="/privacidad/" class="hover:text-indigo-600"
+        <h3 class="font-medium text-sm text-white">Empresa</h3>
+        <div class="flex flex-col mt-3 text-sm text-slate-300 space-y-3">
+          <a href="/servicios/" class="inline-block py-1 hover:text-accent"> Servicios </a>
+          <a href="/precios/" class="inline-block py-1 hover:text-accent"> Precios </a>
+          <a href="/nosotros/" class="inline-block py-1 hover:text-accent"> Nosotros </a>
+          <a href="/blog/" class="inline-block py-1 hover:text-accent"> Blog </a>
+          <a href="/contacto/" class="inline-block py-1 hover:text-accent"> Contacto </a>
+          <a href="/privacidad/" class="hover:text-accent"
             >Privacidad y Condiciones</a
           >
         </div>
       </div>
       <div>
-        <h3 class="font-medium text-sm text-slate-800">Servicios</h3>
+        <h3 class="font-medium text-sm text-white">Servicios</h3>
         <div class="flex flex-col mt-3 space-y-3">
           {
             services
@@ -48,7 +49,7 @@ const services = await getCollection("services");
               .map((service) => (
                 <a
                   href={`/servicio/${service.slug}/`}
-                  class="text-sm text-slate-600 hover:text-indigo-600">
+                  class="inline-block py-1 text-sm text-slate-300 hover:text-accent">
                   {" "}
                   {service.data.menu}{" "}
                 </a>
@@ -57,40 +58,34 @@ const services = await getCollection("services");
         </div>
       </div>
     </div>
-    <div class="mt-14 pt-8 px-5 border-t border-slate-200">
+    <div class="mt-14 pt-8 px-5 border-t border-white/15">
       <div class="max-w-screen-xl mx-auto px-5 text-center">
-        <a href="/" class="text-lg">
-          <span class="font-bold text-indigo-600">Armadores</span><span
-            class="text-slate-600">Montevideo</span
-          >
-          <span
-            class="uppercase mt-0.5 leading-none text-[10px] ml-1 font-bold bg-gray-200 text-slate-700 px-2 py-1 rounded-md"
-            >PRO</span
-          >
+        <a href="/" class="inline-block" aria-label="Armadores Montevideo, inicio">
+          <img src="/logos/logo-reverse.svg" alt="Armadores Montevideo" width="200" height="62" class="mx-auto h-16 w-auto" loading="lazy" />
         </a>
-        <p class="my-4 text-sm text-slate-700 max-w-xs mx-auto">
-          ArmadoresMontevideo es un equipo de armadores expertos. Armamos y
+        <p class="my-4 text-sm text-slate-300 max-w-xs mx-auto">
+          Armadores Montevideo es un equipo de armadores expertos. Armamos y
           cuidamos tus muebles.
         </p>
-        <address class="my-4 text-sm text-slate-700 max-w-xs mx-auto">
+        <address class="my-4 text-sm text-slate-300 max-w-xs mx-auto">
           Perez Castellano 1489, Montevideo
         </address>
         <div
-          class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6 text-sm text-slate-600">
+          class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6 text-sm text-slate-300">
           <a
             href="tel:+59891961625"
-            class="hover:text-indigo-600 transition-colors">+598 91 961 625</a
+            class="hover:text-accent transition-colors">+598 91 961 625</a
           >
-          <span class="hidden sm:inline text-slate-300">|</span>
+          <span class="hidden sm:inline text-slate-500">|</span>
           <a
             href="https://wa.me/59891961625"
             target="_blank"
             rel="noopener"
-            class="hover:text-indigo-600 transition-colors">WhatsApp</a
+            class="hover:text-accent transition-colors">WhatsApp</a
           >
         </div>
-        <p class="text-center text-xs text-slate-600 mt-2">
-          &copy; {new Date().getFullYear()} ArmadoresMontevideo. Todos los derechos
+        <p class="text-center text-xs text-slate-300 mt-2">
+          &copy; {new Date().getFullYear()} Armadores Montevideo. Todos los derechos
           reservados.
         </p>
       </div>

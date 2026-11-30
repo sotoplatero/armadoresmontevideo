@@ -9,93 +9,37 @@ import Testimonials from "@components/Testimonials.astro";
 import ComoFunciona from "@components/ComoFunciona.astro";
 import PreciosTeaser from "@components/PreciosTeaser.astro";
 import Layout from "@layouts/Layout.astro";
-import FAQ from "@components/FAQ.md";
+import FAQ from "@components/FAQ.astro";
+import { homeFaqs } from "../consts";
 
+// El schema sale de las mismas preguntas que se muestran en el acordeón.
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Qué tipos de muebles pueden armar?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ofrecemos servicios de armado para mesas, sillas, camas, literas, sofás, escritorios, estanterías, armarios, vestidores y muebles de exterior."
-      }
+  "mainEntity": homeFaqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a.replace(/<[^>]+>/g, ""),
     },
-    {
-      "@type": "Question",
-      "name": "¿Necesito proporcionar herramientas para el armado?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No, nuestros técnicos llevan todas las herramientas necesarias para el armado de los muebles."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuánto tiempo toma armar un mueble?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "El tiempo varía dependiendo del tipo y la complejidad del mueble. Generalmente, el armado de muebles sencillos puede tomar entre 30 minutos a 1 hora, mientras que los más complejos pueden tomar varias horas."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuáles son los costos del servicio de armado de muebles?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Los precios van desde $350 (una silla) hasta $1.800 (un placard grande). Como referencia: una mesa de luz $400, una cama $700, un rack de TV $700, un placard de 4 puertas $1.050. Son precios orientativos que dependen del modelo; el precio exacto se confirma gratis con una foto por WhatsApp, con traslado en Montevideo y garantía de 30 días incluidos."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Pueden armar el mueble el mismo día?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, según disponibilidad vamos el mismo día y sin recargo por urgencia. Conviene escribir temprano por WhatsApp para coordinar."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Ofrecen garantía sobre el trabajo realizado?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, ofrecemos una garantía sobre el servicio de armado. Si hay algún problema con el montaje dentro de los primeros 30 días, volveremos a revisar y solucionar el problema sin costo adicional."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cubren toda la ciudad de Montevideo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, ofrecemos nuestros servicios en todos los barrios de Montevideo: Centro, Pocitos, Carrasco, Ciudad Vieja, Punta Carretas, Malvín, Buceo, Parque Rodó, Tres Cruces, Cordón, Aguada, Prado y más."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cómo puedo programar un servicio de armado de muebles?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Puedes programar una cita a través de nuestro sitio web o directamente por WhatsApp."
-      }
-    }
-  ]
+  })),
 };
 ---
 
 <Layout title="">
-  <Container class="space-y-24">
+  <Container class="space-y-14 md:space-y-24">
     <PageHero
       title="Armado de Muebles a Domicilio en Montevideo"
       description="Armamos roperos, camas, escritorios y comedores en tu casa desde $350, con traslado gratis, herramientas y garantía de 30 días. Y si lo necesitás hoy, vamos hoy."
       badge="+500 muebles armados en Montevideo"
     />
+    <Services compact />
+    <Testimonials />
     <Pain />
     <ComoFunciona />
-    <Features />
     <PreciosTeaser />
-    <Services/>
-    <Testimonials />
+    <Features />
     <FAQ />
     <Cta />
   </Container>
