@@ -33,7 +33,7 @@ Instalar un soporte de TV en la pared a domicilio en Montevideo cuesta $800 como
 |----------|--------|
 | Instalación de soporte de TV en pared (soporte incluido por el cliente) | $800 |
 
-Estos precios son orientativos. El valor final depende del tipo de pared y del soporte. Mandanos una foto de la TV y del lugar por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Estos precios son orientativos. El valor final depende del tipo de pared y del soporte. Mandanos una foto de la TV y del lugar por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
 ---
 
@@ -59,7 +59,7 @@ Una TV mal fijada es un riesgo real: tornillos en el taco equivocado o un soport
 No, el soporte lo comprás vos según el modelo de tu TV. Nosotros lo instalamos. Si tenés dudas de qué soporte comprar, consultanos y te orientamos antes.
 
 **¿Cuánto cuesta instalar una TV en la pared?**
-La instalación del soporte de TV en pared cuesta $800 como referencia, con el traslado en Montevideo incluido. El precio final depende del tipo de pared y del soporte; mandanos una foto y te confirmamos el valor exacto.
+La instalación del soporte de TV en pared cuesta $800 como referencia, con el traslado incluido en la mayoría de los barrios de Montevideo. El precio final depende del tipo de pared y del soporte; mandanos una foto y te confirmamos el valor exacto.
 
 **¿Necesito un instalador de TV aparte para colgarla?**
 No. El mismo servicio incluye colocar el soporte y colgar la TV en la pared, así que no tenés que contratar a nadie más.
@@ -89,7 +89,7 @@ Hacemos un ordenado básico de los cables a la vista. Si necesitás canalizació
 Una instalación estándar lleva entre 45 minutos y 1 hora y media, según la pared.
 
 **¿Trabajan a domicilio en todo Montevideo?**
-Sí, vamos a tu casa en todos los barrios de Montevideo, de lunes a sábado.
+Sí, vamos a tu casa en la mayoría de los barrios de Montevideo, de lunes a sábado. Mirá las [zonas de cobertura](/precios/#zonas).
 
 **¿Tienen garantía?**
 Sí. Si la instalación presenta algún problema, volvemos sin costo.

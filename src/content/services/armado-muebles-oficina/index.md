@@ -33,14 +33,14 @@ Armar muebles de oficina en Montevideo cuesta $350 por silla, $700 por escritori
 | Escritorios operativos y de hogar | $700 |
 | Escritorios gerenciales y de reunión | $1100 |
 
-Estos precios son orientativos: el precio final depende del modelo y la cantidad. Mandanos las fotos por [WhatsApp](https://wa.me/59891961625) y te hacemos un presupuesto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Estos precios son orientativos: el precio final depende del modelo y la cantidad. Mandanos las fotos por [WhatsApp](https://wa.me/59891961625) y te hacemos un presupuesto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
 ---
 
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar muebles de oficina?**
-Armar muebles de oficina en Montevideo cuesta $350 por silla, $700 por escritorio operativo o de hogar y $1.100 por escritorio gerencial o de reunión. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
+Armar muebles de oficina en Montevideo cuesta $350 por silla, $700 por escritorio operativo o de hogar y $1.100 por escritorio gerencial o de reunión. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Arman varios muebles en la misma visita?**
 Sí, y si son varios hacemos un precio especial.

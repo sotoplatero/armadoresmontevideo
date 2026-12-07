@@ -30,14 +30,14 @@ Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cu
 |----------|--------|
 | Bibliotecas, racks y multiusos | $700 |
 
-Estos precios son orientativos: el precio final depende del modelo y tamaño del mueble. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Estos precios son orientativos: el precio final depende del modelo y tamaño del mueble. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
 ---
 
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar una estantería?**
-Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cuesta $700 como referencia. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
+Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cuesta $700 como referencia. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto tiempo lleva?**
 La mayoría de las estanterías las armamos en 1 a 2 horas.

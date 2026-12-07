@@ -1,6 +1,6 @@
 ---
 title: Armador de Escritorios de Computadoras en Montevideo
-description: "Armamos tu escritorio a domicilio en Montevideo desde $700: de computadora, gamer, operativos y gerenciales. Traslado y garantía de 30 días incluidos. Cotizá por WhatsApp."
+description: "Armamos tu escritorio a domicilio en Montevideo desde $700: de computadora, gamer, operativos y gerenciales. Garantía de 30 días incluida. Cotizá por WhatsApp."
 menu: Armado de Escritorios
 priceLabel: "desde $700"
 seoTitle: "Armador de Escritorios en Montevideo · Desde $700"
@@ -32,14 +32,14 @@ Armar un escritorio a domicilio en Montevideo cuesta $700 si es componible, oper
 | Escritorios componibles, operativos y de hogar | $700 |
 | Escritorios gerenciales y de reunión | $1100 |
 
-Estos precios son orientativos: el precio final depende del modelo y tamaño del escritorio. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Estos precios son orientativos: el precio final depende del modelo y tamaño del escritorio. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
 ---
 
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar un escritorio?**
-Armar un escritorio a domicilio en Montevideo cuesta $700 si es componible, operativo o de hogar, y $1.100 si es gerencial o de reunión. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
+Armar un escritorio a domicilio en Montevideo cuesta $700 si es componible, operativo o de hogar, y $1.100 si es gerencial o de reunión. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto demora?**
 La mayoría los armamos en 1 a 2 horas.

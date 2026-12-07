@@ -31,14 +31,14 @@ Armar muebles de cocina a domicilio en Montevideo cuesta $600 por módulo, sea b
 | Módulo de cocina o aéreo | $600 c/u |
 | Cocina completa (varios módulos) | $600 por módulo |
 
-Estos precios son orientativos: el precio final depende de la cantidad y complejidad de los módulos. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos los precios](/precios/).
+Estos precios son orientativos: el precio final depende de la cantidad y complejidad de los módulos. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
 ---
 
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar muebles de cocina?**
-Armar muebles de cocina a domicilio en Montevideo cuesta $600 por módulo, sea bajomesada o aéreo. Una cocina completa se cotiza sumando sus módulos. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
+Armar muebles de cocina a domicilio en Montevideo cuesta $600 por módulo, sea bajomesada o aéreo. Una cocina completa se cotiza sumando sus módulos. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto demora el armado?**
 Depende de la cantidad de módulos. Un par de muebles los armamos en 2-3 horas. Una cocina completa puede llevar un día.

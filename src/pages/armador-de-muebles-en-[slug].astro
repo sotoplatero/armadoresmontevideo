@@ -5,7 +5,7 @@ import Container from "@components/container.astro";
 import PageHero from "@components/PageHero.astro";
 import Cta from "@components/cta.astro";
 import BtnWhatsapp from "@components/ui/BtnWhatsapp.astro";
-import { neighborhoods, reviews } from "../consts";
+import { neighborhoods, reviews, TRAVEL_FEE_ZONE_2 } from "../consts";
 
 export async function getStaticPaths() {
   const services = await getCollection("services");
@@ -19,7 +19,7 @@ const { barrio, services, index } = Astro.props;
 // Reseña real de Google (rotando por barrio) como prueba social, sin atribuirla al barrio.
 const review = reviews[index % reviews.length];
 
-// Zonas fuera de Montevideo (ej. Ciudad de la Costa) declaran su ciudad/departamento.
+// Un barrio fuera de Montevideo declararía su ciudad/departamento (hoy todos son de Montevideo).
 const city = barrio.city ?? "Montevideo";
 
 const title = barrio.seoTitle ?? `Armador de Muebles en ${barrio.name}, ${city}`;
@@ -36,12 +36,12 @@ const faqItems = [
   {
     q: `¿El traslado a ${barrio.name} tiene costo?`,
     a: barrio.extraTravelCharge
-      ? `El traslado a ${barrio.name} puede tener un cargo adicional según la zona exacta. Te lo confirmamos junto con la cotización por WhatsApp, sin compromiso.`
-      : `No. El traslado dentro de Montevideo está incluido en el precio del servicio.`,
+      ? `Sí, ${barrio.name} está en nuestra zona 2: el traslado tiene un costo fijo de $${TRAVEL_FEE_ZONE_2} por visita, sin importar cuántos muebles armemos.`
+      : `No. ${barrio.name} está en nuestra zona 1, donde el traslado está incluido en el precio del servicio.`,
   },
   {
     q: `¿Cuánto cuesta armar un mueble en ${barrio.name}?`,
-    a: `Como referencia, una silla cuesta $350, una cama o un rack de TV $700 y un placard desde $750${barrio.extraTravelCharge ? ", más el traslado según la zona" : ", con el traslado incluido"}. El precio exacto depende del modelo: mandanos una foto por WhatsApp y te lo confirmamos sin compromiso.`,
+    a: `Como referencia, una silla cuesta $350, una cama o un rack de TV $700 y un placard desde $750${barrio.extraTravelCharge ? `, más $${TRAVEL_FEE_ZONE_2} de traslado por visita` : ", con el traslado incluido"}. El precio exacto depende del modelo: mandanos una foto por WhatsApp y te lo confirmamos sin compromiso.`,
   },
 ];
 
@@ -127,8 +127,9 @@ const schema = [
         Son precios orientativos que dependen del modelo: podés ver la <a href="/precios/">lista completa de precios</a> y,
         para un valor exacto, mandanos una foto por <a href="https://wa.me/59891961625" target="_blank" rel="noopener">WhatsApp</a>.
         {barrio.extraTravelCharge
-          ? "El traslado se cotiza según la zona y te lo confirmamos junto con el precio."
-          : "El traslado dentro de Montevideo está incluido."}
+          ? `El traslado a ${barrio.name} tiene un costo fijo de $${TRAVEL_FEE_ZONE_2} por visita.`
+          : `El traslado a ${barrio.name} está incluido.`}
+        {" "}Mirá el <a href="/precios/#zonas">mapa de zonas de cobertura</a>.
       </p>
     </article>
 

@@ -35,14 +35,14 @@ Armar un juego de comedor a domicilio en Montevideo cuesta $1.000 con 4 sillas, 
 | Juego de Comedor 6 sillas                    | $ 1300      |
 | Juego de Comedor mayor a 6 sillas            | $ 1600      |
 
-Los precios son orientativos: el precio final depende del modelo y la cantidad de sillas. Mandanos una foto y te damos el precio exacto. Incluye traslado en Montevideo, herramientas y garantía de 30 días. [Ver todos nuestros precios](/precios/).
+Los precios son orientativos: el precio final depende del modelo y la cantidad de sillas. Mandanos una foto y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos nuestros precios](/precios/).
 
 ---
 
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar un juego de comedor?**
-Armar un juego de comedor a domicilio en Montevideo cuesta $1.000 con 4 sillas, $1.300 con 6 sillas y $1.600 con más de 6. Un desayunador de hasta 4 sillas sale $700. El traslado en Montevideo está incluido y el precio exacto te lo confirmamos gratis con una foto.
+Armar un juego de comedor a domicilio en Montevideo cuesta $1.000 con 4 sillas, $1.300 con 6 sillas y $1.600 con más de 6. Un desayunador de hasta 4 sillas sale $700. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto tiempo tarda el armado?**
 Depende del modelo, pero la mayoría de los juegos de comedor los armamos en 1 a 2 horas.

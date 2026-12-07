@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import CTA from "@components/cta.astro";
+import ZonasMapa from "@components/ZonasMapa.astro";
+import { TRAVEL_FEE_ZONE_2 } from "../consts";
 // import Sectionhead from "@components/sectionhead.astro";
 // import Pic from "@components/Pic.astro";
 
@@ -21,9 +23,9 @@ const preciosSchema = [
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "¿Cuánto cobra un armador de muebles en Uruguay?", "acceptedAnswer": { "@type": "Answer", "text": "En Uruguay, un armador de muebles cobra entre $350 y $1.800 por mueble según el tipo y la complejidad: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700, un placard de 4 puertas $1.050 y uno de 3 puertas corredizas con espejo $1.800. Son precios orientativos: el precio final depende del modelo, el tamaño y la cantidad de piezas de cada mueble. El traslado dentro de Montevideo está incluido y la cotización por WhatsApp es gratis." } },
+      { "@type": "Question", "name": "¿Cuánto cobra un armador de muebles en Uruguay?", "acceptedAnswer": { "@type": "Answer", "text": `En Uruguay, un armador de muebles cobra entre $350 y $1.800 por mueble según el tipo y la complejidad: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700, un placard de 4 puertas $1.050 y uno de 3 puertas corredizas con espejo $1.800. Son precios orientativos: el precio final depende del modelo, el tamaño y la cantidad de piezas de cada mueble. El traslado está incluido en la zona 1 de Montevideo (de Ciudad Vieja a Malvín, Prado y Villa Española); en la zona 2, como Carrasco, Punta Gorda o Colón, cuesta $${TRAVEL_FEE_ZONE_2} por visita. La cotización por WhatsApp es gratis.` } },
       { "@type": "Question", "name": "¿Los precios incluyen IVA?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, todos los precios mostrados en la tabla incluyen IVA." } },
-      { "@type": "Question", "name": "¿Hay costo adicional por el traslado?", "acceptedAnswer": { "@type": "Answer", "text": "El traslado dentro de Montevideo está incluido en el precio. Para zonas fuera del área metropolitana, puede aplicar un cargo adicional según la distancia." } },
+      { "@type": "Question", "name": "¿Hay costo adicional por el traslado?", "acceptedAnswer": { "@type": "Answer", "text": `Depende de la zona. En la zona 1 (Ciudad Vieja, Centro, Cordón, Pocitos, Punta Carretas, Buceo, Malvín, Prado, Unión y barrios cercanos) el traslado está incluido. En la zona 2 (Carrasco, Punta Gorda, Malvín Norte, Colón, Maroñas, Peñarol y barrios cercanos) tiene un costo fijo de $${TRAVEL_FEE_ZONE_2} por visita, sin importar cuántos muebles armemos. No trabajamos fuera de Montevideo.` } },
       { "@type": "Question", "name": "¿Hay descuento por armar varios muebles?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, ofrecemos descuentos especiales cuando se requiere el armado de múltiples muebles en la misma visita. Contáctanos para una cotización personalizada." } },
       { "@type": "Question", "name": "¿Por qué los precios son aproximados?", "acceptedAnswer": { "@type": "Answer", "text": "Los precios pueden variar según la complejidad específica del mueble, el tiempo requerido y las características particulares del espacio de instalación. Por eso recomendamos enviar una foto para dar un precio exacto." } },
       { "@type": "Question", "name": "¿Se cobra por la cotización?", "acceptedAnswer": { "@type": "Answer", "text": "No, la cotización es totalmente gratuita y sin compromiso. Puedes enviarnos fotos por WhatsApp y te daremos un precio exacto." } },
@@ -35,20 +37,20 @@ const preciosSchema = [
 ];
 ---
 
-<Layout title="Precio de Armado de Muebles a Domicilio 2026: desde $350" description="Lista de precios 2026: silla $350, mesa de luz $400, cama $700, rack $700 y placard desde $750. IVA y traslado en Montevideo incluidos. Precio exacto gratis por WhatsApp." schema={preciosSchema}>
+<Layout title="Precio de Armado de Muebles a Domicilio 2026: desde $350" description="Lista de precios 2026: silla $350, mesa de luz $400, cama $700, rack $700 y placard desde $750. IVA incluido y traslado gratis en la mayoría de los barrios. Precio exacto gratis por WhatsApp." schema={preciosSchema}>
 
     <Container>
         
     <article class="prose prose-xl mx-auto mt-24">
             
     <h1>Precios de Armado de Muebles a Domicilio en Montevideo</h1>
-    <p>Armar un mueble a domicilio en Montevideo cuesta <strong>entre $350 y $1.800</strong> según el tipo: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700 y un placard desde $750. El precio incluye IVA, traslado dentro de Montevideo, herramientas y garantía de 30 días.</p>
+    <p>Armar un mueble a domicilio en Montevideo cuesta <strong>entre $350 y $1.800</strong> según el tipo: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700 y un placard desde $750. El precio incluye IVA, herramientas, garantía de 30 días y el traslado en la mayoría de los barrios (<a href="#zonas">ver zonas</a>).</p>
     <p>Son precios orientativos. Para el precio exacto, <a href="https://wa.me/59891961625" target="_blank" rel="noopener">mandanos una foto del mueble por WhatsApp</a> y te lo confirmamos gratis y <strong>sin compromiso</strong> antes de coordinar.</p>
 
     <h2>¿Cuánto cobra un armador de muebles en Uruguay?</h2>
     <p>En Uruguay, un armador de muebles profesional cobra <strong>entre $350 y $1.800 por mueble</strong>, según el tipo y la complejidad del armado. Como referencia: una silla cuesta $350, una mesa de luz $400, una cama $700, un escritorio o rack para TV $700, un placard de 4 puertas $1.050 y un placard de 3 puertas corredizas con espejo $1.800.</p>
     <p><strong>Tené en cuenta que son precios orientativos:</strong> el precio final depende del modelo, el tamaño y la cantidad de piezas de cada mueble. Dos placards de "4 puertas" de marcas distintas pueden llevar tiempos de armado muy diferentes. Por eso, mandanos una foto por WhatsApp y te confirmamos el precio exacto antes de coordinar.</p>
-    <p>El traslado dentro de Montevideo está incluido en el precio, la cotización es gratuita y hay descuentos si armamos varios muebles en la misma visita. Abajo tenés la tabla completa de precios.</p>
+    <p>El traslado está incluido en la zona 1 y cuesta ${TRAVEL_FEE_ZONE_2} por visita en la zona 2 (<a href="#zonas">ver el mapa de zonas</a>). La cotización es gratuita y hay descuentos si armamos varios muebles en la misma visita. Abajo tenés la tabla completa de precios.</p>
 
     <h2>Tabla de Precios Orientativos</h2>
     <p>Todos los precios de la tabla son <strong>orientativos</strong> y pueden variar según el modelo, el tamaño y la complejidad de cada mueble. El precio exacto te lo confirmamos gratis con una foto por WhatsApp.</p>
@@ -184,7 +186,7 @@ const preciosSchema = [
     <h2>¿Qué incluye el precio? Nuestras ventajas</h2>
     <p>A diferencia de otros servicios de armado, nuestro precio es <strong>final y sin sorpresas</strong>. Esto es lo que incluye siempre:</p>
     <ul>
-        <li><strong>Traslado gratis dentro de Montevideo</strong> — otros armadores cobran el viaje aparte.</li>
+        <li><strong>Traslado gratis en la zona 1</strong> — de Ciudad Vieja a Malvín, Prado y Villa Española. En la zona 2 es un cargo fijo de ${TRAVEL_FEE_ZONE_2} por visita, que te decimos antes de ir.</li>
         <li><strong>Armado en el día sin recargo</strong> — si necesitás el mueble hoy, coordinamos sin cargo extra por urgencia (otros servicios cobran aparte la agenda express).</li>
         <li><strong>Herramientas incluidas</strong> — llegamos con todo lo necesario, no tenés que conseguir nada.</li>
         <li><strong>Garantía de 30 días</strong> — si algo no queda bien, volvemos y lo arreglamos sin costo.</li>
@@ -193,23 +195,16 @@ const preciosSchema = [
         <li><strong>Descuento por varios muebles</strong> — si armamos más de un mueble en la misma visita, el precio por mueble baja.</li>
     </ul>
 
-    <h2>Transporte y Barrios Cubiertos</h2>
-    <p>Ofrecemos transporte gratuito dentro de Montevideo para todos nuestros servicios. Sin embargo, es importante tener en cuenta que NO realizamos el servicio de armado en los siguientes barrios:</p>
+    <h2 id="zonas">Zonas de cobertura y costo del traslado</h2>
+    <p>Salimos desde Ciudad Vieja. Según el barrio, el traslado está incluido o tiene un costo fijo por visita, sin importar cuántos muebles armemos:</p>
     <ul>
-        <li>Villa Biarritz</li>
-        <li>La Teja</li>
-        <li>Capurro</li>
-        <li>Piedras Blancas</li>
-        <li>Patas Blancas</li>
-        <li>Cerro</li>
-        <li>Manga</li>
-        <li>Paso de la Arena</li>
-        <li>Sayago</li>
-        <li>Casabó</li>
+        <li><strong>Zona 1, traslado incluido:</strong> Ciudad Vieja, Centro, Cordón, Pocitos, Punta Carretas, Buceo, Malvín, Prado, Unión y los barrios cercanos.</li>
+        <li><strong>Zona 2, traslado ${TRAVEL_FEE_ZONE_2}:</strong> Carrasco, Carrasco Norte, Punta Gorda, Malvín Norte, Colón, Maroñas, Peñarol, Sayago y los barrios cercanos.</li>
     </ul>
-    <p>Si te encuentras en una de estas zonas y necesitas asistencia, contáctanos para explorar opciones alternativas.</p>
-    
-    
+    <ZonasMapa />
+    <p>No trabajamos en La Teja, Capurro, Cerro, Casabó, Pajas Blancas, Paso de la Arena, Manga, Piedras Blancas y Villa Biarritz, ni fuera del departamento de Montevideo. Si no sabés en qué zona estás, mandanos la dirección por <a href="https://wa.me/59891961625" target="_blank" rel="noopener">WhatsApp</a> y te confirmamos en el momento.</p>
+
+
     <h2 slot="title">Preguntas Frecuentes</h2>
     <p slot="desc">Respuestas a las preguntas más comunes sobre nuestros precios y servicios</p>
 
@@ -221,7 +216,7 @@ const preciosSchema = [
 
         <div>
             <p  class="text-xl font-semibold mb-4">¿Hay costo adicional por el traslado?</p>
-            <p >El traslado dentro de Montevideo está incluido en el precio. Para zonas fuera del área metropolitana, puede aplicar un cargo adicional según la distancia.</p>
+            <p >Depende de la zona. En la zona 1 el traslado está incluido; en la zona 2, como Carrasco, Punta Gorda o Colón, tiene un costo fijo de ${TRAVEL_FEE_ZONE_2} por visita. <a href="#zonas">Mirá el mapa de zonas</a>.</p>
         </div>
 
         <div>

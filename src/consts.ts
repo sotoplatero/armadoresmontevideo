@@ -2,7 +2,7 @@ import type { Metadata, Site, Socials } from "@types";
 
 export const SITE: Site = {
   TITLE: "Armador de Muebles a Domicilio en Montevideo · En el Día desde $350",
-  DESCRIPTION: "Armador de muebles a domicilio en el día: roperos, camas, racks y escritorios desde $350. Traslado, herramientas y garantía de 30 días incluidos. Cotizá gratis por WhatsApp.",
+  DESCRIPTION: "Armador de muebles a domicilio en el día: roperos, camas, racks y escritorios desde $350. Traslado gratis en la mayoría de los barrios y garantía de 30 días.",
   EMAIL: "contacto@armadoresmontevideo.uy",
   NUM_POSTS_ON_HOMEPAGE: 6,
   NUM_PROJECTS_ON_HOMEPAGE: 3,
@@ -42,15 +42,94 @@ export const reviews = [
   { name: "Luar P.", text: "Excelente servicio y muy amable, son buenos en el armado." },
 ];
 
+// Zonas de cobertura, medidas desde la base en Ciudad Vieja. Es la única fuente:
+// de acá salen el mapa de /precios/#zonas, las listas de barrios y el cargo de traslado.
+// Las claves son los códigos de barrio (CODBA) de la Intendencia de Montevideo,
+// los mismos de src/data/barrios-montevideo.json (ver scripts/build-barrios-map.py).
+//   zona 1   → traslado incluido
+//   zona 2   → traslado con cargo fijo (TRAVEL_FEE_ZONE_2)
+//   excluded → no trabajamos ahí (barrios excluidos y zonas rurales del departamento)
+export const TRAVEL_FEE_ZONE_2 = 300;
+
+export type CoverageZone = 1 | 2 | "excluded";
+
+export const coverage: Record<string, { name: string; zone: CoverageZone }> = {
+  // Zona 1: traslado incluido (hasta ~10 km por calle desde Ciudad Vieja)
+  CJ: { name: "Ciudad Vieja", zone: 1 },
+  CE: { name: "Centro", zone: 1 },
+  SU: { name: "Barrio Sur", zone: 1 },
+  AG: { name: "Aguada", zone: 1 },
+  PL: { name: "Palermo", zone: 1 },
+  CD: { name: "Cordón", zone: 1 },
+  VM: { name: "Villa Muñoz y Retiro", zone: 1 },
+  RE: { name: "Reducto", zone: 1 },
+  PR: { name: "Parque Rodó", zone: 1 },
+  LC: { name: "La Comercial", zone: 1 },
+  TC: { name: "Tres Cruces", zone: 1 },
+  FI: { name: "La Figurita", zone: 1 },
+  JV: { name: "Jacinto Vera", zone: 1 },
+  PC: { name: "Punta Carretas", zone: 1 },
+  AT: { name: "Atahualpa", zone: 1 },
+  PN: { name: "Prado y Nueva Savona", zone: 1 },
+  LG: { name: "Larrañaga", zone: 1 },
+  PO: { name: "Pocitos", zone: 1 },
+  BO: { name: "Brazo Oriental", zone: 1 },
+  LB: { name: "La Blanqueada", zone: 1 },
+  PB: { name: "Parque Batlle y Villa Dolores", zone: 1 },
+  MM: { name: "Mercado Modelo y Bolívar", zone: 1 },
+  TO: { name: "Tres Ombúes y Pueblo Victoria", zone: 1 },
+  AI: { name: "Aires Puros", zone: 1 },
+  PD: { name: "Paso de las Duranas", zone: 1 },
+  BE: { name: "Belvedere", zone: 1 },
+  CT: { name: "Cerrito", zone: 1 },
+  UN: { name: "Unión", zone: 1 },
+  CC: { name: "Castro y Pérez Castellanos", zone: 1 },
+  BU: { name: "Buceo", zone: 1 },
+  VE: { name: "Villa Española", zone: 1 },
+  MA: { name: "Malvín", zone: 1 },
+  // Zona 2: Montevideo exterior, traslado con cargo fijo
+  LP: { name: "La Paloma y Tomkinson", zone: 2 },
+  NP: { name: "Nuevo París", zone: 2 },
+  LA: { name: "Las Acacias", zone: 2 },
+  IT: { name: "Ituzaingó", zone: 2 },
+  MN: { name: "Malvín Norte", zone: 2 },
+  MO: { name: "Maroñas y Parque Guaraní", zone: 2 },
+  CV: { name: "Casavalle", zone: 2 },
+  PJ: { name: "Peñarol y Lavalleja", zone: 2 },
+  CI: { name: "Conciliación", zone: 2 },
+  FL: { name: "Flor de Maroñas", zone: 2 },
+  JH: { name: "Jardines del Hipódromo", zone: 2 },
+  LS: { name: "Las Canteras", zone: 2 },
+  PG: { name: "Punta Gorda", zone: 2 },
+  CS: { name: "Colón", zone: 2 },
+  CY: { name: "Colón Sureste y Abayubá", zone: 2 },
+  PT: { name: "Punta de Rieles y Bella Italia", zone: 2 },
+  CN: { name: "Carrasco Norte", zone: 2 },
+  CR: { name: "Carrasco", zone: 2 },
+  BC: { name: "Bañados de Carrasco", zone: 2 },
+  SA: { name: "Sayago", zone: 2 },
+  // Sin servicio
+  LT: { name: "La Teja", zone: "excluded" },
+  CP: { name: "Capurro y Bella Vista", zone: "excluded" },
+  CO: { name: "Cerro", zone: "excluded" },
+  CA: { name: "Casabó y Pajas Blancas", zone: "excluded" },
+  PA: { name: "Paso de la Arena", zone: "excluded" },
+  MG: { name: "Manga", zone: "excluded" },
+  PI: { name: "Piedras Blancas", zone: "excluded" },
+  MT: { name: "Toledo Chico", zone: "excluded" },
+  VG: { name: "Villa García", zone: "excluded" },
+  LZ: { name: "Lezica y Melilla", zone: "excluded" },
+};
+
 // Barrios con landing local propia en /armador-de-muebles-en-{slug}/.
 // Solo los de mayor demanda/diferenciación, cada uno con contenido único
 // (intro + context + highlights + faqs) para evitar thin/doorway pages.
 export interface Neighborhood {
   name: string;
   slug: string;
-  // Ciudad/departamento para zonas fuera de Montevideo (default: "Montevideo").
+  // Ciudad/departamento si la zona no es Montevideo (default: "Montevideo").
   city?: string;
-  // true si el traslado puede tener cargo adicional (zonas fuera de Montevideo).
+  // true si el barrio está en la zona 2 (traslado con cargo fijo TRAVEL_FEE_ZONE_2).
   extraTravelCharge?: boolean;
   // Título y descripción propios para buscadores (si faltan, se usa la plantilla).
   seoTitle?: string;
@@ -166,6 +245,7 @@ export const neighborhoods: Neighborhood[] = [
   {
     name: "Carrasco",
     slug: "carrasco",
+    extraTravelCharge: true,
     intro:
       "En Carrasco trabajamos sobre todo con casas amplias y muebles grandes: placares de varias puertas, comedores completos, bibliotecas y muebles de jardín. Llegamos con todas las herramientas y dejamos cada pieza nivelada y firme.",
     context:
@@ -183,10 +263,10 @@ export const neighborhoods: Neighborhood[] = [
       },
       {
         q: "¿Llegan a Carrasco y Carrasco Norte?",
-        a: "Sí, cubrimos Carrasco con traslado incluido. Confirmanos la dirección al pedir el presupuesto.",
+        a: "Sí. Carrasco y Carrasco Norte están en nuestra zona 2: el traslado tiene un costo fijo de $300 por visita, sin importar cuántos muebles armemos. Confirmanos la dirección al pedir el presupuesto.",
       },
     ],
-    nearby: ["buceo", "pocitos", "ciudad-de-la-costa"],
+    nearby: ["buceo", "pocitos"],
   },
   {
     name: "Buceo",
@@ -212,36 +292,6 @@ export const neighborhoods: Neighborhood[] = [
       },
     ],
     nearby: ["pocitos", "carrasco", "punta-carretas"],
-  },
-  {
-    name: "Ciudad de la Costa",
-    slug: "ciudad-de-la-costa",
-    city: "Canelones",
-    extraTravelCharge: true,
-    seoTitle: "Armador de Muebles a Domicilio en Ciudad de la Costa",
-    seoDescription:
-      "Armador de muebles a domicilio en Ciudad de la Costa: Solymar, Lagomar, El Pinar y Shangrilá. Roperos, camas y racks desde $350 más traslado. Cotizá gratis por WhatsApp.",
-    intro:
-      "Ciudad de la Costa —Solymar, Lagomar, El Pinar, Shangrilá y alrededores— es una de las zonas que más crece del área metropolitana, con casas nuevas y familias que se mudan desde Montevideo. Vamos hasta tu casa, armamos roperos, camas, comedores y racks, y te dejamos todo nivelado y funcionando.",
-    context:
-      "En la zona predominan las casas, así que los trabajos suelen ser de mayor porte: dormitorios completos, placares grandes, comedores y muebles de jardín. Coordinamos la visita por adelantado para aprovechar el viaje y armar todo lo que necesites de una sola vez; si tenés varios muebles, te conviene juntarlos en una misma visita.",
-    highlights: [
-      "Cobertura en Solymar, Lagomar, El Pinar, Shangrilá y zonas cercanas",
-      "Dormitorios completos y placares grandes en una visita",
-      "Comedores, racks de TV y muebles de jardín",
-      "Coordinación previa de día y hora para aprovechar el viaje",
-    ],
-    faqs: [
-      {
-        q: "¿A qué balnearios de Ciudad de la Costa llegan?",
-        a: "Cubrimos Solymar, Lagomar, El Pinar, Shangrilá, San José de Carrasco y zonas cercanas de la Costa de Oro. Confirmanos tu dirección por WhatsApp y te decimos en el momento si llegamos.",
-      },
-      {
-        q: "¿Conviene juntar varios muebles en una sola visita?",
-        a: "Sí. Como el traslado es más largo que dentro de Montevideo, si juntás varios muebles en una misma visita el costo por mueble te queda más conveniente. Pasanos la lista y te cotizamos todo junto.",
-      },
-    ],
-    nearby: ["carrasco"],
   },
 ];
 
@@ -284,6 +334,6 @@ export const homeFaqs: { q: string; a: string }[] = [
   },
   {
     q: "¿A qué barrios van?",
-    a: 'A casi todos los barrios de Montevideo, con el traslado incluido en el precio: <a href="/armador-de-muebles-en-pocitos/">Pocitos</a>, <a href="/armador-de-muebles-en-punta-carretas/">Punta Carretas</a>, <a href="/armador-de-muebles-en-cordon/">Cordón</a>, <a href="/armador-de-muebles-en-centro/">Centro</a>, <a href="/armador-de-muebles-en-buceo/">Buceo</a>, <a href="/armador-de-muebles-en-carrasco/">Carrasco</a> y más. También llegamos a <a href="/armador-de-muebles-en-ciudad-de-la-costa/">Ciudad de la Costa</a>.',
+    a: 'A la mayoría de los barrios de Montevideo. En la zona 1 el traslado está incluido: <a href="/armador-de-muebles-en-centro/">Centro</a>, <a href="/armador-de-muebles-en-cordon/">Cordón</a>, <a href="/armador-de-muebles-en-pocitos/">Pocitos</a>, <a href="/armador-de-muebles-en-punta-carretas/">Punta Carretas</a>, <a href="/armador-de-muebles-en-buceo/">Buceo</a>, Malvín y más. En la zona 2, como <a href="/armador-de-muebles-en-carrasco/">Carrasco</a>, Punta Gorda o Colón, el traslado cuesta $300. Mirá el <a href="/precios/#zonas">mapa de zonas</a>.',
   },
 ];
