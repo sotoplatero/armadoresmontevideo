@@ -1,0 +1,45 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Calculadora from "@components/Calculadora.astro";
+import { TRAVEL_FEE_ZONE_2 } from "../consts";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://armadoresmontevideo.uy/" },
+    { "@type": "ListItem", "position": 2, "name": "Calculadora de precio", "item": "https://armadoresmontevideo.uy/cotizar/" },
+  ],
+};
+---
+
+<Layout
+  title="Calculadora de Precio de Armado de Muebles con Foto"
+  description="Subí una foto de tu mueble y conocé al instante cuánto cuesta armarlo a domicilio en Montevideo, con nuestra lista de precios y el traslado según tu barrio."
+  schema={schema}
+>
+  <Container>
+    <div class="mx-auto max-w-2xl py-12 md:py-16">
+      <h1 class="text-4xl font-extrabold tracking-tight text-brand md:text-5xl">¿Cuánto cuesta armar tu mueble?</h1>
+      <p class="mt-4 text-lg text-slate-600">
+        Subí una foto del mueble, de la caja o de la página de la tienda. Te decimos al instante el precio
+        estimado según nuestra <a href="/precios/" class="font-semibold text-brand underline decoration-accent decoration-2 underline-offset-4">lista de precios</a>,
+        con el traslado de tu barrio incluido.
+      </p>
+
+      <div class="mt-8">
+        <Calculadora />
+      </div>
+
+      <div class="prose mt-12">
+        <h2>Cómo calculamos el precio</h2>
+        <ul>
+          <li>Identificamos el mueble en la foto y lo comparamos con nuestra lista de precios orientativos.</li>
+          <li>En la zona 1 el traslado está incluido; en la zona 2 se suman ${TRAVEL_FEE_ZONE_2} por visita. <a href="/precios/#zonas">Ver zonas</a>.</li>
+          <li>Es una estimación: el precio final lo confirmamos por WhatsApp antes de ir, y pagás recién cuando el mueble está armado.</li>
+        </ul>
+      </div>
+    </div>
+  </Container>
+</Layout>

@@ -1,25 +1,3 @@
 {
-  "trailingSlash": true,
-  "redirects": [
-    {
-      "source": "/servicio/armado-muebles-domicilio/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/servicio/armado-muebles-domicilio",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/armador-de-muebles-en-ciudad-de-la-costa/",
-      "destination": "/precios/",
-      "permanent": true
-    },
-    {
-      "source": "/armador-de-muebles-en-ciudad-de-la-costa",
-      "destination": "/precios/",
-      "permanent": true
-    }
-  ]
+  "trailingSlash": true
 }

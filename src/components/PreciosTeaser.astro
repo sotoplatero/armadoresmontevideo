@@ -36,7 +36,13 @@ const precios = [
     <BtnWhatsapp label="Mandar foto y cotizar" />
   </div>
 
-  <div class="text-center mt-5">
+  <div class="text-center mt-5 flex flex-col items-center gap-3">
+    <a href="/cotizar/" class="inline-flex items-center gap-2 text-brand font-semibold hover:text-accent-dark transition">
+      Calcular el precio con una foto
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
     <a href="/precios/" class="inline-flex items-center gap-2 text-brand font-semibold hover:text-accent-dark transition">
       Ver la lista completa de precios
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

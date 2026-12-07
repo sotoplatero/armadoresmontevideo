@@ -3,6 +3,7 @@ import tailwind from "@astrojs/tailwind";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
+import vercel from "@astrojs/vercel";
 import fs from "node:fs";
 
 const SITE_URL = "https://armadoresmontevideo.uy";
@@ -34,6 +35,12 @@ const lastmodByUrl = {
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: "always",
+  // Todo el sitio sigue siendo estático. Solo corren como función las rutas con
+  // `export const prerender = false`: /api/cotizar/ y las redirecciones 301
+  // (src/pages/servicio/armado-muebles-domicilio.ts y
+  // src/pages/armador-de-muebles-en-ciudad-de-la-costa.ts). No usamos `redirects`
+  // de Astro porque con trailingSlash "always" la versión con barra final daba 404.
+  adapter: vercel({ maxDuration: 60 }),
   integrations: [
     tailwind(),
     mdx(),

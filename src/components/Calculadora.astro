@@ -1,0 +1,298 @@
+---
+// Calculadora de precio con foto. El análisis lo hace /api/cotizar (ver ese
+// archivo para las protecciones). El teléfono no se envía al servidor: solo se
+// valida acá y se agrega al mensaje de WhatsApp que arma el cliente.
+import { coverage, TRAVEL_FEE_ZONE_2 } from "../consts";
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+
+const barrios = Object.entries(coverage)
+  .map(([code, b]) => ({ code, name: b.name }))
+  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+const inputClass =
+  "w-full rounded-lg border-2 border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-brand focus:ring-4 focus:ring-slate-100";
+---
+
+<div class="calculadora not-prose" data-calc data-travel-fee={TRAVEL_FEE_ZONE_2}>
+  <form class="space-y-5 rounded-lg border border-slate-200 bg-white p-5 shadow-sm md:p-8" novalidate data-form>
+    <div>
+      <label class="block font-semibold text-brand" for="calc-foto">1. Foto del mueble</label>
+      <p class="mt-1 text-sm text-slate-600">Del mueble armado, de la caja o de la página de la tienda.</p>
+      <label
+        for="calc-foto"
+        class="mt-3 flex min-h-[9rem] cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-4 text-center text-slate-600 transition hover:border-accent hover:bg-amber-50"
+        data-drop
+      >
+        <span class="contents" data-preview></span>
+        <span class="font-semibold text-brand" data-drop-text>Tocá para sacar o elegir una foto</span>
+        <span class="text-xs text-slate-500">JPG, PNG o WebP</span>
+      </label>
+      <input id="calc-foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/heic" class="sr-only" required data-file />
+    </div>
+
+    <div>
+      <label class="block font-semibold text-brand" for="calc-barrio">2. Tu barrio</label>
+      <select id="calc-barrio" name="barrio" required class={`mt-2 ${inputClass}`} data-barrio>
+        <option value="">Elegí tu barrio</option>
+        {barrios.map((b) => <option value={b.code}>{b.name}</option>)}
+        <option value="FUERA">Fuera de Montevideo</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block font-semibold text-brand" for="calc-telefono">3. Tu celular</label>
+      <input
+        id="calc-telefono"
+        name="telefono"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="09X XXX XXX"
+        required
+        class={`mt-2 ${inputClass}`}
+        data-phone
+      />
+      <p class="mt-1 text-xs text-slate-500">Lo usamos para coordinar si reservás. No se guarda en el sitio.</p>
+    </div>
+
+    <!-- Campo trampa: las personas no lo ven; los bots lo completan. -->
+    <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+      <label for="calc-website">No completar</label>
+      <input id="calc-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    {turnstileSiteKey && (
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="es" data-size="flexible"></div>
+    )}
+
+    <p class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert" data-error></p>
+
+    <button
+      type="submit"
+      class="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-lg font-bold text-brand shadow-md transition hover:bg-amber-400 disabled:cursor-wait disabled:opacity-70"
+      data-umami-event="calculadora-calcular"
+      data-submit
+    >
+      <svg class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true" data-spinner>
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
+        <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+      </svg>
+      <span data-submit-text>Calcular precio</span>
+    </button>
+    <p class="text-center text-xs text-slate-500">
+      La foto se analiza con inteligencia artificial solo para estimar el precio y no se guarda.
+      <a href="/privacidad/" class="underline">Privacidad</a>.
+    </p>
+  </form>
+
+  <section class="mt-6 hidden rounded-lg border border-slate-200 bg-white p-5 shadow-sm md:p-8" aria-live="polite" data-result>
+  </section>
+</div>
+
+{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  const WHATSAPP = "59891961625";
+  const MAX_SIDE = 1280;
+
+  type Item = { label: string; descripcion: string; cantidad: number; precioUnitario: number | null; subtotal: number | null };
+  type Result =
+    | { status: "ok"; barrio: string; zona: 1 | 2; items: Item[]; subtotal: number; traslado: number; total: number; aCotizar: boolean; confianza: "alta" | "media" | "baja"; comentario: string }
+    | { status: "no_mueble"; comentario: string }
+    | { status: "sin_servicio"; barrio: string }
+    | { status: "error"; error: string; message: string };
+
+  declare const turnstile: { reset: (el?: Element | string) => void } | undefined;
+
+  const money = (n: number) => `$ ${n.toLocaleString("es-UY")}`;
+  const escapeHtml = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+  // Celular uruguayo: 09X XXX XXX (acepta +598 9X XXX XXX).
+  function normalizePhone(raw: string): string | null {
+    let d = raw.replace(/\D/g, "");
+    if (d.startsWith("598")) d = "0" + d.slice(3);
+    if (/^9\d{7}$/.test(d)) d = "0" + d;
+    return /^09\d{7}$/.test(d) ? d : null;
+  }
+
+  // Achica la foto en el navegador: sube menos datos y gasta menos en el análisis.
+  async function shrink(file: File): Promise<{ data: string; mediaType: string }> {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob: Blob = await new Promise((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob"))), "image/jpeg", 0.85),
+    );
+    const buffer = new Uint8Array(await blob.arrayBuffer());
+    let binary = "";
+    for (let i = 0; i < buffer.length; i += 0x8000) binary += String.fromCharCode(...buffer.subarray(i, i + 0x8000));
+    return { data: btoa(binary), mediaType: "image/jpeg" };
+  }
+
+  function whatsappLink(text: string) {
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  }
+
+  const waButton = (href: string, label: string) => `
+    <a href="${href}" target="_blank" rel="noopener noreferrer" data-umami-event="calculadora-whatsapp"
+       class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-green-700 px-8 py-4 text-lg font-semibold text-white shadow-md transition hover:bg-green-800">
+      ${label}
+    </a>`;
+
+  document.querySelectorAll<HTMLElement>("[data-calc]").forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>("[data-form]")!;
+    const fileInput = root.querySelector<HTMLInputElement>("[data-file]")!;
+    const preview = root.querySelector<HTMLElement>("[data-preview]")!;
+    const dropText = root.querySelector<HTMLElement>("[data-drop-text]")!;
+    const barrioSel = root.querySelector<HTMLSelectElement>("[data-barrio]")!;
+    const phoneInput = root.querySelector<HTMLInputElement>("[data-phone]")!;
+    const errorBox = root.querySelector<HTMLElement>("[data-error]")!;
+    const submit = root.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const submitText = root.querySelector<HTMLElement>("[data-submit-text]")!;
+    const spinner = root.querySelector<SVGElement>("[data-spinner]")!;
+    const resultBox = root.querySelector<HTMLElement>("[data-result]")!;
+    const startedAt = Date.now();
+
+    const showError = (msg: string) => {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    };
+    const clearError = () => errorBox.classList.add("hidden");
+
+    const setLoading = (on: boolean) => {
+      submit.disabled = on;
+      spinner.classList.toggle("hidden", !on);
+      submitText.textContent = on ? "Analizando la foto…" : "Calcular precio";
+    };
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = "Vista previa de la foto";
+      img.className = "max-h-48 rounded-md object-contain";
+      preview.replaceChildren(img);
+      dropText.textContent = "Cambiar foto";
+      clearError();
+    });
+
+    function render(result: Result, phone: string) {
+      let html = "";
+      if (result.status === "ok") {
+        const rows = result.items
+          .map(
+            (i) => `
+            <li class="flex items-start justify-between gap-4 py-3">
+              <span>
+                <span class="font-semibold text-brand">${i.cantidad > 1 ? `${i.cantidad} × ` : ""}${escapeHtml(i.label)}</span>
+                <span class="block text-sm text-slate-500">${escapeHtml(i.descripcion)}</span>
+              </span>
+              <span class="whitespace-nowrap font-semibold">${i.subtotal === null ? "a cotizar" : money(i.subtotal)}</span>
+            </li>`,
+          )
+          .join("");
+        const travel =
+          result.traslado > 0
+            ? `<li class="flex justify-between gap-4 py-3"><span>Traslado a ${escapeHtml(result.barrio)} (zona 2)</span><span class="font-semibold">${money(result.traslado)}</span></li>`
+            : `<li class="flex justify-between gap-4 py-3"><span>Traslado a ${escapeHtml(result.barrio)}</span><span class="font-semibold text-green-700">Incluido</span></li>`;
+        const confidence =
+          result.confianza === "alta"
+            ? ""
+            : `<p class="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">La foto no alcanzó para estar seguros${result.confianza === "baja" ? " del todo" : ""}: el precio puede cambiar cuando lo confirmemos.</p>`;
+        const summary = result.items.map((i) => `${i.cantidad > 1 ? `${i.cantidad} × ` : ""}${i.label}`).join(", ");
+        const message =
+          `Hola! Usé la calculadora de la web.\n` +
+          `Mueble: ${summary}\n` +
+          `Precio estimado: ${money(result.total)}${result.aCotizar ? " + lo que quede a cotizar" : ""}` +
+          `${result.traslado ? ` (incluye ${money(result.traslado)} de traslado)` : ""}\n` +
+          `Barrio: ${result.barrio}\nMi celular: ${phone}\n` +
+          `Les mando la foto para confirmar.`;
+        html = `
+          <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Precio estimado</p>
+          <p class="mt-1 text-4xl font-extrabold text-brand">${money(result.total)}${result.aCotizar ? '<span class="text-lg font-semibold text-slate-500"> + a cotizar</span>' : ""}</p>
+          <ul class="mt-4 divide-y divide-slate-200 border-y border-slate-200">${rows}${travel}</ul>
+          ${result.comentario ? `<p class="mt-4 text-slate-700">${escapeHtml(result.comentario)}</p>` : ""}
+          ${confidence}
+          <p class="mt-4 text-sm text-slate-500">Es un precio orientativo según nuestra <a href="/precios/" class="underline">lista de precios</a>. Lo confirmamos antes de ir y no pagás nada hasta que el mueble esté armado.</p>
+          ${waButton(whatsappLink(message), "Reservar por WhatsApp")}`;
+      } else if (result.status === "no_mueble") {
+        html = `
+          <p class="text-xl font-bold text-brand">No encontramos un mueble en la foto</p>
+          <p class="mt-2 text-slate-700">${escapeHtml(result.comentario || "Probá con otra foto donde se vea el mueble, la caja o la página de la tienda.")}</p>`;
+      } else if (result.status === "sin_servicio") {
+        html = `
+          <p class="text-xl font-bold text-brand">Por ahora no llegamos a ${escapeHtml(result.barrio)}</p>
+          <p class="mt-2 text-slate-700">Mirá las <a href="/precios/#zonas" class="underline">zonas donde trabajamos</a>.</p>`;
+      } else {
+        html = `
+          <p class="text-xl font-bold text-brand">No pudimos calcular el precio</p>
+          <p class="mt-2 text-slate-700">${escapeHtml(result.message)}</p>
+          ${waButton(whatsappLink(`Hola! Quiero cotizar el armado de un mueble en ${barrioSel.selectedOptions[0]?.text ?? "Montevideo"}. Mi celular: ${phone}`), "Cotizar por WhatsApp")}`;
+      }
+      resultBox.innerHTML = html;
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+      const file = fileInput.files?.[0];
+      const phone = normalizePhone(phoneInput.value);
+      if (!file) return showError("Subí una foto del mueble.");
+      if (!barrioSel.value) return showError("Elegí tu barrio.");
+      if (!phone) return showError("Escribí un celular uruguayo válido, por ejemplo 099 123 456.");
+
+      if (barrioSel.value === "FUERA") {
+        render({ status: "sin_servicio", barrio: "tu zona" }, phone);
+        return;
+      }
+
+      const token = (form.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value ?? "").trim();
+      if (form.querySelector(".cf-turnstile") && !token) {
+        return showError("Esperá un momento a que termine la verificación de seguridad.");
+      }
+
+      setLoading(true);
+      try {
+        let image;
+        try {
+          image = await shrink(file);
+        } catch {
+          return showError("No pudimos abrir esa foto. Probá con otra en formato JPG o PNG.");
+        }
+        const res = await fetch("/api/cotizar/", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            image: image.data,
+            mediaType: image.mediaType,
+            barrio: barrioSel.value,
+            turnstileToken: token,
+            website: (form.elements.namedItem("website") as HTMLInputElement).value,
+            startedAt,
+          }),
+        });
+        let result: Result;
+        try {
+          result = await res.json();
+        } catch {
+          result = { status: "error", error: "red", message: "No pudimos calcular el precio ahora. Probá de nuevo o escribinos por WhatsApp." };
+        }
+        render(result, phone);
+      } catch {
+        render({ status: "error", error: "red", message: "Revisá tu conexión y probá de nuevo." }, phone);
+      } finally {
+        setLoading(false);
+        if (typeof turnstile !== "undefined") turnstile.reset(form.querySelector(".cf-turnstile") ?? undefined);
+      }
+    });
+  });
+</script>

@@ -121,6 +121,50 @@ export const coverage: Record<string, { name: string; zone: CoverageZone }> = {
   LZ: { name: "Lezica y Melilla", zone: "excluded" },
 };
 
+// Lista de precios orientativos. Es la única fuente: de acá salen la tabla de
+// /precios/ y la calculadora con foto (/cotizar/), que solo puede elegir estos ítems.
+export interface PriceItem {
+  id: string;
+  label: string;
+  price: number;
+  unit?: string;
+  href?: string;
+}
+
+export const priceList: PriceItem[] = [
+  { id: "mesa-de-luz", label: "Mesa de luz", price: 400, unit: "c/u", href: "/servicio/armado-juego-camas/" },
+  { id: "silla", label: "Sillas de oficina / Silla Comedor Individual", price: 350, unit: "c/u", href: "/servicio/armado-muebles-oficina/" },
+  { id: "zapatera", label: "Zapateras", price: 650, href: "/servicio/armado-comodas/" },
+  { id: "mesa-central", label: "Mesa Central, Lateral y Consolas", price: 600 },
+  { id: "biblioteca-rack", label: "Bibliotecas, Racks y Multiusos", price: 700, href: "/servicio/armado-multiusos-estanteria/" },
+  { id: "respaldo-mesas-de-luz", label: "Set Respaldo y Mesas de Luz", price: 900, href: "/servicio/armado-juego-camas/" },
+  { id: "cama-simple", label: "Camas Simples 1 y 2 Plazas", price: 700, href: "/servicio/armado-juego-camas/" },
+  { id: "box", label: "Box", price: 600, href: "/servicio/armado-juego-camas/" },
+  { id: "desayunador", label: "Desayunadores hasta 4 Sillas", price: 700, href: "/servicio/armado-juego-comedor/" },
+  { id: "tandem", label: "Tandem", price: 600, href: "/servicio/armado-juego-camas/" },
+  { id: "escritorio", label: "Escritorios Componibles, Operativos y de Hogar", price: 700, href: "/servicio/armado-escritorio-computadora/" },
+  { id: "modulo-cocina", label: "Módulos de Cocina o Aéreos", price: 600, unit: "por módulo", href: "/servicio/armado-muebles-cocina/" },
+  { id: "cama-marinera", label: "Camas Marineras y Tricamas", price: 1100, href: "/servicio/armado-juego-camas/" },
+  { id: "comedor-4", label: "Juego de Comedor 4 sillas", price: 1000, href: "/servicio/armado-juego-comedor/" },
+  { id: "comedor-6", label: "Juego de Comedor 6 sillas", price: 1300, href: "/servicio/armado-juego-comedor/" },
+  { id: "comedor-8", label: "Juego de Comedor 8 sillas", price: 1600, href: "/servicio/armado-juego-comedor/" },
+  { id: "placard-2", label: "Placard 2 puertas con cajones", price: 750, href: "/servicio/armado-placares-ropero/" },
+  { id: "placard-4", label: "Placard 4 puertas con cajones", price: 1050, href: "/servicio/armado-placares-ropero/" },
+  { id: "placard-6", label: "Placard 6 puertas con cajones", price: 1300, href: "/servicio/armado-placares-ropero/" },
+  { id: "placard-8", label: "Placard 8 puertas con cajones", price: 1600, href: "/servicio/armado-placares-ropero/" },
+  { id: "placard-2-corredizas", label: "Placard 2 puertas corredizas y cajones", price: 1100, href: "/servicio/armado-placares-ropero/" },
+  { id: "placard-3-corredizas-espejo", label: "Placard 3 puertas corredizas con espejo y cajones", price: 1800, href: "/servicio/armado-placares-ropero/" },
+  { id: "comoda-hasta-5", label: "Cómodas y Cajoneras (hasta 5 cajones)", price: 650, href: "/servicio/armado-comodas/" },
+  { id: "comoda-6-o-mas", label: "Cómodas y Cajoneras (6 o más cajones)", price: 1000, href: "/servicio/armado-comodas/" },
+  { id: "escritorio-gerencial", label: "Escritorios Gerenciales y Reunión", price: 1100, href: "/servicio/armado-muebles-oficina/" },
+  { id: "cuna", label: "Cunas", price: 700, href: "/servicio/armado-cuna/" },
+  { id: "cucheta", label: "Cuchetas", price: 1200, href: "/servicio/armado-juego-camas/" },
+  { id: "tricama", label: "Tricamas", price: 1100, href: "/servicio/armado-juego-camas/" },
+  { id: "tricama-ropero", label: "Tricamas con ropero", price: 1400, href: "/servicio/armado-juego-camas/" },
+];
+
+export const formatPrice = (n: number) => `$ ${n.toLocaleString("es-UY")}`;
+
 // Barrios con landing local propia en /armador-de-muebles-en-{slug}/.
 // Solo los de mayor demanda/diferenciación, cada uno con contenido único
 // (intro + context + highlights + faqs) para evitar thin/doorway pages.
