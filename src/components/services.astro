@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { compact = false } = Astro.props;
-const services = await getCollection('services')
+const services = (await getCollection('services')).sort((a, b) => a.id.localeCompare(b.id))
 
 const serviceImages = import.meta.glob<{ default: ImageMetadata }>(
   "/src/content/services/**/*.{jpeg,jpg,png,webp}",
@@ -25,9 +25,9 @@ const imageFor = (slug: string) => {
 // los dos primeros son las piezas grandes; el resto sigue en orden alfabético.
 const FIRST = ["instalacion-soporte-tv-pared", "armado-placares-ropero", "armado-rack-tv", "desarme-armado-muebles-mudanza"];
 const ordered = [
-  ...FIRST.map((slug) => services.find((s) => s.slug === slug)).filter(Boolean),
+  ...FIRST.map((slug) => services.find((s) => s.id === slug)).filter(Boolean),
   ...services
-    .filter((s) => !FIRST.includes(s.slug))
+    .filter((s) => !FIRST.includes(s.id))
     .sort((a, b) => a.data.menu.localeCompare(b.data.menu, "es")),
 ];
 // "Armado de Cunas" → "Cunas": el título de la sección ya dice "armamos".
@@ -36,7 +36,7 @@ const WHATSAPP_OTHER = `https://wa.me/59891961625?text=${encodeURIComponent("Hol
 ---
 
 {compact ? (
-  <!-- Banda a todo el ancho de la ventana con los bordes en diagonal, como el corte de la A del logo. -->
+  /* Banda a todo el ancho de la ventana con los bordes en diagonal, como el corte de la A del logo. */
   <section class="servicios relative ml-[calc(50%-50vw)] w-screen bg-brand text-white" aria-labelledby="servicios-titulo">
     <div class="mx-auto max-w-screen-xl px-5 servicios-inner">
       <div class="max-w-2xl">
@@ -46,11 +46,11 @@ const WHATSAPP_OTHER = `https://wa.me/59891961625?text=${encodeURIComponent("Hol
 
       <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-4 md:gap-x-6 md:gap-y-12">
         {ordered.map((item, i) => {
-          const img = imageFor(item.slug);
+          const img = imageFor(item.id);
           const featured = i < 2;
           return (
             <li class:list={[featured && "col-span-2"]}>
-              <a href={`/servicio/${item.slug}/`} class="pieza group block">
+              <a href={`/servicio/${item.id}/`} class="pieza group block">
                 <span class="pieza-foto block overflow-hidden">
                   {img && (
                     <Image
@@ -105,9 +105,9 @@ const WHATSAPP_OTHER = `https://wa.me/59891961625?text=${encodeURIComponent("Hol
     <div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-16">
       {
         services.map((item) => (
-          <a href={`/servicio/${item.slug}/`}>
+          <a href={`/servicio/${item.id}/`}>
             <div class="aspect-video object-cover rounded-md">
-                <FormatImage src={`/src/content/services/${item.slug}/image`} alt={item.data.title}/>
+                <FormatImage src={`/src/content/services/${item.id}/image`} alt={item.data.title}/>
             </div>
             <div>
               <h3 class="font-semibold text-lg text-center mt-4">{item.data.menu}</h3>

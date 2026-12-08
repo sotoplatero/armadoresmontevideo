@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import FormatImage from "@components/FormatImage.astro";
@@ -13,9 +13,9 @@ const allServiceImages = import.meta.glob(
 
 // Generate a new path for every collection entry
 export async function getStaticPaths() {
-  const services = await getCollection("services");
+  const services = (await getCollection("services")).sort((a, b) => a.id.localeCompare(b.id));
   return services.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry, services },
   }));
 }
@@ -53,14 +53,14 @@ const RELATED_POST = {
 
 // Get the entry directly from the prop on render
 const { entry, services } = Astro.props;
-const { Content } = await entry.render();
-const relatedServices = (RELATED[entry.slug] ?? [])
-  .map(slug => services.find(s => s.slug === slug))
+const { Content } = await render(entry);
+const relatedServices = (RELATED[entry.id] ?? [])
+  .map(slug => services.find(s => s.id === slug))
   .filter(Boolean);
 const posts = await getCollection("blog");
-const relatedPost = posts.find(p => p.slug === (RELATED_POST[entry.slug] ?? "contratar-armador-profesional"));
+const relatedPost = posts.find(p => p.id === (RELATED_POST[entry.id] ?? "contratar-armador-profesional"));
 
-const heroImagePath = Object.keys(allServiceImages).find(p => p.startsWith(`/src/content/services/${entry.slug}/image`));
+const heroImagePath = Object.keys(allServiceImages).find(p => p.startsWith(`/src/content/services/${entry.id}/image`));
 const heroImage = heroImagePath ? allServiceImages[heroImagePath].default : null;
 
 // Extract FAQ from markdown body
@@ -98,7 +98,7 @@ const serviceSchema = [
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://armadoresmontevideo.uy/" },
       { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://armadoresmontevideo.uy/servicios/" },
-      { "@type": "ListItem", "position": 3, "name": entry.data.menu, "item": `https://armadoresmontevideo.uy/servicio/${entry.slug}/` }
+      { "@type": "ListItem", "position": 3, "name": entry.data.menu, "item": `https://armadoresmontevideo.uy/servicio/${entry.id}/` }
     ]
   },
   ...(faqItems.length > 0 ? [{
@@ -138,7 +138,7 @@ const serviceSchema = [
       <div class="grid sm:grid-cols-3 gap-4 mt-4">
         {relatedServices.map(service => (
           <div class="p-4 border border-slate-200 bg-white rounded-lg hover:border-accent transition">
-            <h3 class="text-xl font-semibold"><a href={`/servicio/${service.slug}/`}>{service.data.menu}</a></h3>
+            <h3 class="text-xl font-semibold"><a href={`/servicio/${service.id}/`}>{service.data.menu}</a></h3>
             <p class="mt-1 text-slate-600">{service.data.description}</p>
           </div>
         ))}
@@ -148,7 +148,7 @@ const serviceSchema = [
       <div class="mt-12">
         <h2 class="text-2xl font-bold">Del blog</h2>
         <p class="mt-4">
-          <a href={`/blog/${relatedPost.slug}/`} class="text-brand underline decoration-accent decoration-2 underline-offset-4 hover:decoration-brand font-semibold">{relatedPost.data.title}</a>
+          <a href={`/blog/${relatedPost.id}/`} class="text-brand underline decoration-accent decoration-2 underline-offset-4 hover:decoration-brand font-semibold">{relatedPost.data.title}</a>
           <span class="block text-slate-600">{relatedPost.data.description}</span>
         </p>
       </div>

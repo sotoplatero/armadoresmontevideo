@@ -1,8 +1,15 @@
 // 1. Import utilities from `astro:content`
-import { z, defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// Cada entrada vive en src/content/<colección>/<slug>/index.md: el id es la carpeta.
+const loader = (base: string) =>
+  glob({ pattern: '*/index.{md,mdx}', base, generateId: ({ entry }) => entry.split('/')[0] });
 
 // 2. Define your collection(s)
 const blog = defineCollection({
+  loader: loader('./src/content/blog'),
   schema: z.object({
     title: z.string(),
     // Título corto para la etiqueta <title> (el `title` se usa como H1).
@@ -16,7 +23,7 @@ const blog = defineCollection({
 });
 
 const services = defineCollection({
-  type: "content",
+  loader: loader('./src/content/services'),
   schema: z.object({
     title: z.string(),
     description: z.string(),

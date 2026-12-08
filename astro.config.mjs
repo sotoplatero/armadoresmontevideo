@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
@@ -41,8 +40,15 @@ export default defineConfig({
   // src/pages/armador-de-muebles-en-ciudad-de-la-costa.ts). No usamos `redirects`
   // de Astro porque con trailingSlash "always" la versión con barra final daba 404.
   adapter: vercel({ maxDuration: 60 }),
+  // CSS y JS compatibles con iPhones viejos: sin esto, Vite 8 escribe media queries
+  // con sintaxis de rango (`width>=640px`), que iOS < 16.4 no entiende.
+  vite: {
+    build: {
+      target: ["chrome87", "edge88", "firefox78", "safari14"],
+      cssTarget: ["chrome87", "edge88", "firefox78", "safari14"],
+    },
+  },
   integrations: [
-    tailwind(),
     mdx(),
     sitemap({
       // La calculadora queda fuera del sitemap mientras está apagada (ver CALCULADORA_ACTIVA en consts.ts).

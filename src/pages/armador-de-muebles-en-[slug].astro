@@ -8,7 +8,7 @@ import BtnWhatsapp from "@components/ui/BtnWhatsapp.astro";
 import { neighborhoods, reviews, TRAVEL_FEE_ZONE_2 } from "../consts";
 
 export async function getStaticPaths() {
-  const services = await getCollection("services");
+  const services = (await getCollection("services")).sort((a, b) => a.id.localeCompare(b.id));
   return neighborhoods.map((barrio, index) => ({
     params: { slug: barrio.slug },
     props: { barrio, services, index },
@@ -106,7 +106,7 @@ const schema = [
 
     <div class="mx-auto max-w-3xl grid sm:grid-cols-2 gap-4 mt-6">
       {services.map((service) => (
-        <a href={`/servicio/${service.slug}/`} class="block p-4 border border-slate-200 bg-white rounded-lg hover:border-accent transition">
+        <a href={`/servicio/${service.id}/`} class="block p-4 border border-slate-200 bg-white rounded-lg hover:border-accent transition">
           <h3 class="text-lg font-semibold">{service.data.menu}</h3>
         </a>
       ))}
@@ -125,7 +125,7 @@ const schema = [
       <p>
         Como referencia, armar una silla cuesta $350, una mesa de luz $400, una cama o un rack de TV $700 y un placard desde $750.
         Son precios orientativos que dependen del modelo: podés ver la <a href="/precios/">lista completa de precios</a> y,
-        para un valor exacto, mandanos una foto por <a href="https://wa.me/59891961625" target="_blank" rel="noopener">WhatsApp</a>.
+        para un valor exacto, mandanos una foto por <a href="https://wa.me/59891961625" target="_blank" rel="noopener">WhatsApp</a>.{" "}
         {barrio.extraTravelCharge
           ? `El traslado a ${barrio.name} tiene un costo fijo de $${TRAVEL_FEE_ZONE_2} por visita.`
           : `El traslado a ${barrio.name} está incluido.`}

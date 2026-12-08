@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import BtnWhatsapp from "@components/ui/BtnWhatsapp.astro";
 import { neighborhoods } from "../consts";
 
-const services = await getCollection("services");
+const services = (await getCollection("services")).sort((a, b) => a.id.localeCompare(b.id));
 ---
 
 <footer class="py-14 bg-brand text-slate-300 mt-16">
@@ -48,7 +48,7 @@ const services = await getCollection("services");
               .sort((a, b) => a.data.menu.localeCompare(b.data.menu))
               .map((service) => (
                 <a
-                  href={`/servicio/${service.slug}/`}
+                  href={`/servicio/${service.id}/`}
                   class="inline-block py-1 text-sm text-slate-300 hover:text-accent">
                   {" "}
                   {service.data.menu}{" "}

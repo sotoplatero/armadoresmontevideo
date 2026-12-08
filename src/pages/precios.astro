@@ -8,7 +8,7 @@ import { TRAVEL_FEE_ZONE_2, priceList, formatPrice, CALCULADORA_ACTIVA } from ".
 // import Sectionhead from "@components/sectionhead.astro";
 // import Pic from "@components/Pic.astro";
 
-const services = await getCollection("services");
+const services = (await getCollection("services")).sort((a, b) => a.id.localeCompare(b.id));
 
 const preciosSchema = [
   {

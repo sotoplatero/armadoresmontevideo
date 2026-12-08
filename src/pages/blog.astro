@@ -28,9 +28,9 @@ publishedBlogEntries.sort(function (a, b) {
         {
           publishedBlogEntries.map((post, index) => (
             <li>
-              <a href={`/blog/${post.slug}/`}>
+              <a href={`/blog/${post.id}/`}>
                 <div class="grid md:grid-cols-2 gap-5 md:gap-10 items-center">
-                  <Pic src={`/src/content/blog/${post.slug}/image`} alt={post.data.title}/>
+                  <Pic src={`/src/content/blog/${post.id}/image`} alt={post.data.title}/>
                   <div>
                     <span class="text-accent-dark uppercase tracking-wider text-sm font-medium">
                       {post.data.category}

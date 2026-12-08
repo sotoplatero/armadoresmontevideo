@@ -6,14 +6,14 @@ import Dropdown from "./dropdown.astro";
 import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
 import { CALCULADORA_ACTIVA } from "../../consts";
 
-const services = await getCollection("services")
+const services = (await getCollection("services")).sort((a, b) => a.id.localeCompare(b.id))
 const menuitems = [
   {
     title: "Servicios",
     path: "#",
     children: services.map( service => ({
       title: service.data.menu,
-      path: `/servicio/${service.slug}/`
+      path: `/servicio/${service.id}/`
     })),
   },
   {

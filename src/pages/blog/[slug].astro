@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Pic from "@components/Pic.astro";
@@ -9,20 +9,22 @@ import Cta from "@components/cta.astro";
 export async function getStaticPaths() {
   const blogEntries = await getCollection("blog");
   return blogEntries.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry, blogEntries },
   }));
 }
 
 // Get the entry directly from the prop on render
 const { entry, blogEntries } = Astro.props;
-const otherPosts = blogEntries.filter((p) => p.slug !== entry.slug);
+const otherPosts = blogEntries
+  .filter((p) => p.id !== entry.id)
+  .sort((a, b) => a.id.localeCompare(b.id));
 
 // URL real de la imagen procesada por Astro, para el schema
 const blogImages = import.meta.glob<{ default: ImageMetadata }>("/src/content/blog/**/*.{jpeg,jpg,png,webp}", { eager: true });
-const imageKey = Object.keys(blogImages).find((k) => k.startsWith(`/src/content/blog/${entry.slug}/image`));
+const imageKey = Object.keys(blogImages).find((k) => k.startsWith(`/src/content/blog/${entry.id}/image`));
 const imageUrl = imageKey ? new URL(blogImages[imageKey].default.src, Astro.site).href : "https://armadoresmontevideo.uy/opengraph.jpg";
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const blogSchema = [
   {
@@ -31,7 +33,7 @@ const blogSchema = [
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://armadoresmontevideo.uy/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://armadoresmontevideo.uy/blog/" },
-      { "@type": "ListItem", "position": 3, "name": entry.data.title, "item": `https://armadoresmontevideo.uy/blog/${entry.slug}/` }
+      { "@type": "ListItem", "position": 3, "name": entry.data.title, "item": `https://armadoresmontevideo.uy/blog/${entry.id}/` }
     ]
   },
   {
@@ -57,7 +59,7 @@ const blogSchema = [
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://armadoresmontevideo.uy/blog/${entry.slug}/`
+      "@id": `https://armadoresmontevideo.uy/blog/${entry.id}/`
     }
   }
 ];
@@ -81,7 +83,7 @@ const blogSchema = [
         </time>
       </div>
     </div>
-    <Pic src={`/src/content/blog/${entry.slug}/image`} alt={entry.data.title}/>
+    <Pic src={`/src/content/blog/${entry.id}/image`} alt={entry.data.title}/>
     <div class="mx-auto prose prose-lg mt-6 max-w-3xl">
       <Content />
     </div>
@@ -91,7 +93,7 @@ const blogSchema = [
         <ul class="mt-4 space-y-3">
           {otherPosts.map((p) => (
             <li>
-              <a href={`/blog/${p.slug}/`} class="text-brand underline decoration-accent decoration-2 underline-offset-4 hover:decoration-brand font-semibold">{p.data.title}</a>
+              <a href={`/blog/${p.id}/`} class="text-brand underline decoration-accent decoration-2 underline-offset-4 hover:decoration-brand font-semibold">{p.data.title}</a>
               <span class="block text-slate-600">{p.data.description}</span>
             </li>
           ))}
