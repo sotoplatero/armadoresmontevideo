@@ -4,6 +4,7 @@ import Container from "@components/container.astro";
 import Link from "@components/ui/link.astro";
 import Dropdown from "./dropdown.astro";
 import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
+import { CALCULADORA_ACTIVA } from "../../consts";
 
 const services = await getCollection("services")
 const menuitems = [
@@ -19,10 +20,7 @@ const menuitems = [
     title: "Precios",
     path: "/precios/",
   },
-  {
-    title: "Calculadora",
-    path: "/cotizar/",
-  },
+  ...(CALCULADORA_ACTIVA ? [{ title: "Calculadora", path: "/cotizar/" }] : []),
   {
     title: "Nosotros",
     path: "/nosotros/",

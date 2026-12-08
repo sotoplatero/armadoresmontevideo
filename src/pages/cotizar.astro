@@ -2,7 +2,11 @@
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Calculadora from "@components/Calculadora.astro";
-import { TRAVEL_FEE_ZONE_2 } from "../consts";
+import { TRAVEL_FEE_ZONE_2, CALCULADORA_ACTIVA } from "../consts";
+
+// Se sirve bajo demanda para poder devolver 404 mientras la calculadora está apagada.
+export const prerender = false;
+if (!CALCULADORA_ACTIVA) return new Response(null, { status: 404 });
 
 const schema = {
   "@context": "https://schema.org",

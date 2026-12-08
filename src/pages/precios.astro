@@ -4,7 +4,7 @@ import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import CTA from "@components/cta.astro";
 import ZonasMapa from "@components/ZonasMapa.astro";
-import { TRAVEL_FEE_ZONE_2, priceList, formatPrice } from "../consts";
+import { TRAVEL_FEE_ZONE_2, priceList, formatPrice, CALCULADORA_ACTIVA } from "../consts";
 // import Sectionhead from "@components/sectionhead.astro";
 // import Pic from "@components/Pic.astro";
 
@@ -45,7 +45,11 @@ const preciosSchema = [
             
     <h1>Precios de Armado de Muebles a Domicilio en Montevideo</h1>
     <p>Armar un mueble a domicilio en Montevideo cuesta <strong>entre $350 y $1.800</strong> según el tipo: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700 y un placard desde $750. El precio incluye IVA, herramientas, garantía de 30 días y el traslado en la mayoría de los barrios (<a href="#zonas">ver zonas</a>).</p>
-    <p>Son precios orientativos. Para saber cuánto cuesta el tuyo, <a href="/cotizar/">subí una foto a la calculadora</a> y te damos el precio estimado al instante, o <a href="https://wa.me/59891961625" target="_blank" rel="noopener">mandanos la foto por WhatsApp</a> y te lo confirmamos gratis y <strong>sin compromiso</strong> antes de coordinar.</p>
+    {CALCULADORA_ACTIVA ? (
+      <p>Son precios orientativos. Para saber cuánto cuesta el tuyo, <a href="/cotizar/">subí una foto a la calculadora</a> y te damos el precio estimado al instante, o <a href="https://wa.me/59891961625" target="_blank" rel="noopener">mandanos la foto por WhatsApp</a> y te lo confirmamos gratis y <strong>sin compromiso</strong> antes de coordinar.</p>
+    ) : (
+      <p>Son precios orientativos. Para saber cuánto cuesta el tuyo, <a href="https://wa.me/59891961625" target="_blank" rel="noopener">mandanos una foto por WhatsApp</a> y te lo confirmamos gratis y <strong>sin compromiso</strong> antes de coordinar.</p>
+    )}
 
     <h2>¿Cuánto cobra un armador de muebles en Uruguay?</h2>
     <p>En Uruguay, un armador de muebles profesional cobra <strong>entre $350 y $1.800 por mueble</strong>, según el tipo y la complejidad del armado. Como referencia: una silla cuesta $350, una mesa de luz $400, una cama $700, un escritorio o rack para TV $700, un placard de 4 puertas $1.050 y un placard de 3 puertas corredizas con espejo $1.800.</p>

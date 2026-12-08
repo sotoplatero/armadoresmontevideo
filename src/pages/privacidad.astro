@@ -1,6 +1,7 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
+import { CALCULADORA_ACTIVA } from "../consts";
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -26,7 +27,11 @@ const breadcrumbSchema = {
       <ul>
         <li><strong>Nombre y teléfono:</strong> para coordinar el servicio de armado.</li>
         <li><strong>Dirección:</strong> para acudir a tu domicilio.</li>
-        <li><strong>Fotos de muebles:</strong> enviadas por WhatsApp o subidas a la <a href="/cotizar/">calculadora de precio</a> para cotización.</li>
+        {CALCULADORA_ACTIVA ? (
+          <li><strong>Fotos de muebles:</strong> enviadas por WhatsApp o subidas a la <a href="/cotizar/">calculadora de precio</a> para cotización.</li>
+        ) : (
+          <li><strong>Fotos de muebles:</strong> enviadas por WhatsApp para cotización.</li>
+        )}
         <li><strong>Datos del formulario de contacto:</strong> nombre, email y mensaje, procesados a través de Web3Forms.</li>
       </ul>
 

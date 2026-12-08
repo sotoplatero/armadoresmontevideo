@@ -17,7 +17,7 @@ export const prerender = false;
 
 import type { APIRoute } from "astro";
 import Anthropic from "@anthropic-ai/sdk";
-import { coverage, priceList, TRAVEL_FEE_ZONE_2 } from "../../consts";
+import { coverage, priceList, TRAVEL_FEE_ZONE_2, CALCULADORA_ACTIVA } from "../../consts";
 import { rateLimit } from "../../lib/rate-limit";
 
 const MODEL = "claude-sonnet-5-5";
@@ -125,6 +125,9 @@ function isValidOutput(o: unknown): o is ModelOutput {
 }
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
+  // 0. Calculadora apagada: no existe.
+  if (!CALCULADORA_ACTIVA) return new Response(null, { status: 404 });
+
   // 1. Solo desde nuestro propio sitio.
   const origin = request.headers.get("origin");
   const host = new URL(request.url).host;
@@ -281,4 +284,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 };
 
 // Cualquier otro método no está permitido.
-export const ALL: APIRoute = () => fail(405, "metodo", "Método no permitido.", { allow: "POST" });
+export const ALL: APIRoute = () =>
+  CALCULADORA_ACTIVA
+    ? fail(405, "metodo", "Método no permitido.", { allow: "POST" })
+    : new Response(null, { status: 404 });

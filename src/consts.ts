@@ -51,6 +51,14 @@ export const reviews = [
 //   excluded → no trabajamos ahí (barrios excluidos y zonas rurales del departamento)
 export const TRAVEL_FEE_ZONE_2 = 300;
 
+// Calculadora de precio con foto (/cotizar/). Apagada en producción hasta
+// probarla: se ve en `npm run dev` y, para publicarla, se carga
+// PUBLIC_CALCULADORA=on en Vercel (y se vuelve a desplegar). Con
+// PUBLIC_CALCULADORA=off se apaga también en desarrollo.
+export const CALCULADORA_ACTIVA =
+  import.meta.env.PUBLIC_CALCULADORA === "on" ||
+  (import.meta.env.DEV && import.meta.env.PUBLIC_CALCULADORA !== "off");
+
 export type CoverageZone = 1 | 2 | "excluded";
 
 export const coverage: Record<string, { name: string; zone: CoverageZone }> = {

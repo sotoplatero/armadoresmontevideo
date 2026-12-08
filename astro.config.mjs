@@ -45,6 +45,8 @@ export default defineConfig({
     tailwind(),
     mdx(),
     sitemap({
+      // La calculadora queda fuera del sitemap mientras está apagada (ver CALCULADORA_ACTIVA en consts.ts).
+      filter: (page) => process.env.PUBLIC_CALCULADORA === "on" || !page.includes("/cotizar/"),
       serialize(item) {
         const lastmod = lastmodByUrl[item.url];
         return lastmod ? { ...item, lastmod } : item;
