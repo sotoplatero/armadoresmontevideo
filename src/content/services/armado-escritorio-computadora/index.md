@@ -27,7 +27,7 @@ Llevamos las herramientas y seguimos las instrucciones del fabricante. Antes de 
 
 Armar un escritorio a domicilio en Montevideo cuesta $700 si es componible, operativo o de hogar, y $1.100 si es gerencial o de reunión.
 
-| Artículo | Precio |
+| Artículo | Precio desde |
 |----------|--------|
 | Escritorios componibles, operativos y de hogar | $700 |
 | Escritorios gerenciales y de reunión | $1100 |

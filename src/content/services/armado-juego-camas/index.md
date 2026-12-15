@@ -27,7 +27,7 @@ Trabajamos con todas las marcas. Llevamos las herramientas, seguimos las instruc
 
 Armar una cama a domicilio en Montevideo cuesta $700 si es simple de 1 o 2 plazas, $1.100 una marinera o tricama, $1.200 una cucheta y $1.300 una multicama o cama funcional.
 
-| Artículo                          | Precio     |
+| Artículo                          | Precio desde |
 |-----------------------------------|-----------|
 | Camas Simples 1 y 2 Plazas        | $ 700     |
 | Camas Marineras y Tricamas        | $ 1100    |

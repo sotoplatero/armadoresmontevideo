@@ -36,8 +36,8 @@ const localBusinessSchema = {
   "url": "https://armadoresmontevideo.uy",
   "telephone": "+598-91-961-625",
   "email": "contacto@armadoresmontevideo.uy",
-  // Rango real de la lista de precios (consts.ts), en pesos uruguayos.
-  "priceRange": `UYU ${Math.min(...priceList.map(p => p.price))} - ${Math.max(...priceList.map(p => p.price))}`,
+  // Precio mínimo de la lista (consts.ts), en pesos uruguayos. Todos los precios son "desde".
+  "priceRange": `Desde UYU ${Math.min(...priceList.map(p => p.price))}`,
   "currenciesAccepted": "UYU",
   "paymentAccepted": "Efectivo, Prex",
   ...(sameAs.length > 0 ? { "sameAs": sameAs } : {}),

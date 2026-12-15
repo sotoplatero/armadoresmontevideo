@@ -29,7 +29,7 @@ Si además compraste un **rack o mueble para el living**, también [armamos rack
 
 Instalar un soporte de TV en la pared a domicilio en Montevideo cuesta $800 como referencia. Incluye colocar el soporte, colgar la TV y nivelarla; el soporte lo ponés vos.
 
-| Servicio | Precio |
+| Servicio | Precio desde |
 |----------|--------|
 | Instalación de soporte de TV en pared (soporte incluido por el cliente) | $800 |
 

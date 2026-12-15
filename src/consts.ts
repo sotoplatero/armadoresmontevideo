@@ -129,7 +129,7 @@ export const coverage: Record<string, { name: string; zone: CoverageZone }> = {
   LZ: { name: "Lezica y Melilla", zone: "excluded" },
 };
 
-// Lista de precios orientativos. Es la única fuente: de acá salen la tabla de
+// Lista de precios mínimos ("desde"): el precio final depende del modelo. Es la única fuente: de acá salen la tabla de
 // /precios/ y la calculadora con foto (/cotizar/), que solo puede elegir estos ítems.
 export interface PriceItem {
   id: string;
@@ -357,7 +357,7 @@ export const neighborhoods: Neighborhood[] = [
 export const homeFaqs: { q: string; a: string }[] = [
   {
     q: "¿Cuánto cuesta armar un mueble?",
-    a: 'Desde $350 (una silla) hasta $1.800 (un placard grande). Como referencia: una mesa de luz $400, una cama $700, un rack de TV $700 y un placard de 4 puertas $1.050. Son precios orientativos que dependen del modelo: mirá la <a href="/precios/">tabla completa de precios</a> o mandanos una foto y te confirmamos el precio exacto gratis.',
+    a: 'Desde $350 (una silla). Como referencia, los precios mínimos son: una mesa de luz $400, una cama $700, un rack de TV $700 y un placard de 4 puertas $1.050. El precio final depende del modelo: mirá la <a href="/precios/">tabla completa de precios</a> o mandanos una foto y te confirmamos el precio exacto gratis.',
   },
   {
     q: "¿Pueden venir el mismo día?",

@@ -26,7 +26,7 @@ Armamos racks, centros de entretenimiento, muebles con estantes y cualquier mueb
 
 Armar un rack o centro de entretenimiento a domicilio en Montevideo cuesta $700 como referencia.
 
-| Artículo | Precio |
+| Artículo | Precio desde |
 |----------|--------|
 | Rack para TV / centro de entretenimiento | $700 |
 

@@ -28,7 +28,7 @@ El proceso es simple: nos mandás una foto del mueble por [WhatsApp](https://wa.
 
 Armar un juego de comedor a domicilio en Montevideo cuesta $1.000 con 4 sillas, $1.300 con 6 sillas y $1.600 con más de 6. Un desayunador de hasta 4 sillas sale $700.
 
-| Artículo                                      | Precio       |
+| Artículo                                      | Precio desde |
 |-----------------------------------------------|-------------|
 | Desayunadores hasta 4 Sillas                 | $ 700       |
 | Juego de Comedor 4 sillas                    | $ 1000      |

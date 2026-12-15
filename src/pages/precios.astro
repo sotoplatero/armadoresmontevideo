@@ -23,7 +23,7 @@ const preciosSchema = [
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "¿Cuánto cobra un armador de muebles en Uruguay?", "acceptedAnswer": { "@type": "Answer", "text": `En Uruguay, un armador de muebles cobra entre $350 y $1.800 por mueble según el tipo y la complejidad: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700, un placard de 4 puertas $1.050 y uno de 3 puertas corredizas con espejo $1.800. Son precios orientativos: el precio final depende del modelo, el tamaño y la cantidad de piezas de cada mueble. El traslado está incluido en la zona 1 de Montevideo (de Ciudad Vieja a Malvín, Prado y Villa Española); en la zona 2, como Carrasco, Punta Gorda o Colón, cuesta $${TRAVEL_FEE_ZONE_2} por visita. La cotización por WhatsApp es gratis.` } },
+      { "@type": "Question", "name": "¿Cuánto cobra un armador de muebles en Uruguay?", "acceptedAnswer": { "@type": "Answer", "text": `En Uruguay, un armador de muebles cobra desde $350 por mueble según el tipo y la complejidad. Los precios mínimos son: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700, un placard de 4 puertas $1.050 y uno de 3 puertas corredizas con espejo $1.800. Son precios de referencia, porque cada mueble es diferente: el precio final depende del modelo, el tamaño y la cantidad de piezas de cada mueble. El traslado está incluido en la zona 1 de Montevideo (de Ciudad Vieja a Malvín, Prado y Villa Española); en la zona 2, como Carrasco, Punta Gorda o Colón, cuesta $${TRAVEL_FEE_ZONE_2} por visita. La cotización por WhatsApp es gratis.` } },
       { "@type": "Question", "name": "¿Los precios incluyen IVA?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, todos los precios mostrados en la tabla incluyen IVA." } },
       { "@type": "Question", "name": "¿Hay costo adicional por el traslado?", "acceptedAnswer": { "@type": "Answer", "text": `Depende de la zona. En la zona 1 (Ciudad Vieja, Centro, Cordón, Pocitos, Punta Carretas, Buceo, Malvín, Prado, Unión y barrios cercanos) el traslado está incluido. En la zona 2 (Carrasco, Punta Gorda, Malvín Norte, Colón, Maroñas, Peñarol y barrios cercanos) tiene un costo fijo de $${TRAVEL_FEE_ZONE_2} por visita, sin importar cuántos muebles armemos. No trabajamos fuera de Montevideo.` } },
       { "@type": "Question", "name": "¿Hay descuento por armar varios muebles?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, ofrecemos descuentos especiales cuando se requiere el armado de múltiples muebles en la misma visita. Contáctanos para una cotización personalizada." } },
@@ -44,7 +44,7 @@ const preciosSchema = [
     <article class="prose prose-xl mx-auto mt-24">
             
     <h1>Precios de Armado de Muebles a Domicilio en Montevideo</h1>
-    <p>Armar un mueble a domicilio en Montevideo cuesta <strong>entre $350 y $1.800</strong> según el tipo: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack $700 y un placard desde $750. El precio incluye IVA, herramientas, garantía de 30 días y el traslado en la mayoría de los barrios (<a href="#zonas">ver zonas</a>).</p>
+    <p>Armar un mueble a domicilio en Montevideo cuesta <strong>desde $350</strong> según el tipo: una silla desde $350, una mesa de luz desde $400, una cama desde $700, un escritorio o rack desde $700 y un placard desde $750. El precio incluye IVA, herramientas, garantía de 30 días y el traslado en la mayoría de los barrios (<a href="#zonas">ver zonas</a>).</p>
     {CALCULADORA_ACTIVA ? (
       <p>Son precios orientativos. Para saber cuánto cuesta el tuyo, <a href="/cotizar/">subí una foto a la calculadora</a> y te damos el precio estimado al instante, o <a href="https://wa.me/59891961625" target="_blank" rel="noopener">mandanos la foto por WhatsApp</a> y te lo confirmamos gratis y <strong>sin compromiso</strong> antes de coordinar.</p>
     ) : (
@@ -52,18 +52,18 @@ const preciosSchema = [
     )}
 
     <h2>¿Cuánto cobra un armador de muebles en Uruguay?</h2>
-    <p>En Uruguay, un armador de muebles profesional cobra <strong>entre $350 y $1.800 por mueble</strong>, según el tipo y la complejidad del armado. Como referencia: una silla cuesta $350, una mesa de luz $400, una cama $700, un escritorio o rack para TV $700, un placard de 4 puertas $1.050 y un placard de 3 puertas corredizas con espejo $1.800.</p>
-    <p><strong>Tené en cuenta que son precios orientativos:</strong> el precio final depende del modelo, el tamaño y la cantidad de piezas de cada mueble. Dos placards de "4 puertas" de marcas distintas pueden llevar tiempos de armado muy diferentes. Por eso, mandanos una foto por WhatsApp y te confirmamos el precio exacto antes de coordinar.</p>
+    <p>En Uruguay, un armador de muebles profesional cobra <strong>desde $350 por mueble</strong>, según el tipo y la complejidad del armado. Como referencia, los precios mínimos son: una silla $350, una mesa de luz $400, una cama $700, un escritorio o rack para TV $700, un placard de 4 puertas $1.050 y un placard de 3 puertas corredizas con espejo $1.800.</p>
+    <p><strong>Tené en cuenta que son precios de referencia, porque cada mueble es diferente:</strong> el precio final depende del modelo, el tamaño y la cantidad de piezas de cada mueble. Dos placards de "4 puertas" de marcas distintas pueden llevar tiempos de armado muy diferentes. Por eso, mandanos una foto por WhatsApp y te confirmamos el precio exacto antes de coordinar.</p>
     <p>El traslado está incluido en la zona 1 y cuesta ${TRAVEL_FEE_ZONE_2} por visita en la zona 2 (<a href="#zonas">ver el mapa de zonas</a>). La cotización es gratuita y hay descuentos si armamos varios muebles en la misma visita. Abajo tenés la tabla completa de precios.</p>
 
     <h2>Tabla de Precios Orientativos</h2>
-    <p>Todos los precios de la tabla son <strong>orientativos</strong> y pueden variar según el modelo, el tamaño y la complejidad de cada mueble. El precio exacto te lo confirmamos gratis con una foto por WhatsApp.</p>
+    <p>Todos los precios de la tabla son <strong>de referencia y desde</strong>: cada mueble es diferente y el precio final depende del modelo, el tamaño y la complejidad de cada mueble. El precio exacto te lo confirmamos gratis con una foto por WhatsApp.</p>
     <div class="not-prose overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
         <table class="w-full text-left text-sm">
             <thead class="bg-brand text-white">
                 <tr>
                     <th class="px-4 py-3 font-semibold">Artículo</th>
-                    <th class="px-4 py-3 font-semibold text-right whitespace-nowrap">Precio orientativo</th>
+                    <th class="px-4 py-3 font-semibold text-right whitespace-nowrap">Precio desde</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-200">

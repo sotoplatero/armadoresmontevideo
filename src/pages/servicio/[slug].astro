@@ -81,14 +81,19 @@ const faqItems = extractFAQ(entry.body);
 
 // Precios de la tabla visible de la página ("| Artículo | $ 1.050 |") como Offers del
 // schema: así los buscadores y asistentes de IA leen el mismo precio que ve el cliente.
+// Todos los precios publicados son mínimos ("desde"), por eso van como minPrice.
 function extractOffers(body) {
   const offers = [];
   for (const match of body.matchAll(/^\|\s*([^|]+?)\s*\|\s*\$\s*([\d.]+)/gm)) {
     offers.push({
       "@type": "Offer",
       "name": match[1],
-      "price": Number(match[2].replace(/\./g, "")),
       "priceCurrency": "UYU",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": Number(match[2].replace(/\./g, "")),
+        "priceCurrency": "UYU",
+      },
     });
   }
   return offers;

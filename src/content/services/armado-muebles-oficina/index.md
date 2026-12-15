@@ -27,7 +27,7 @@ Trabajamos con cualquier marca y cantidad. Si tenés varios muebles, los armamos
 
 Armar muebles de oficina en Montevideo cuesta $350 por silla, $700 por escritorio operativo o de hogar y $1.100 por escritorio gerencial o de reunión.
 
-| Artículo | Precio |
+| Artículo | Precio desde |
 |----------|--------|
 | Silla de oficina | $350 |
 | Escritorios operativos y de hogar | $700 |

@@ -26,7 +26,7 @@ Trabajamos con todo tipo de estanterías, racks, bibliotecas y muebles modulares
 
 Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cuesta $700 como referencia.
 
-| Artículo | Precio |
+| Artículo | Precio desde |
 |----------|--------|
 | Bibliotecas, racks y multiusos | $700 |
 
