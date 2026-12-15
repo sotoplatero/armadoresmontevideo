@@ -165,10 +165,13 @@ export const priceList: PriceItem[] = [
   { id: "comoda-hasta-5", label: "Cómodas y Cajoneras (hasta 5 cajones)", price: 650, href: "/servicio/armado-comodas/" },
   { id: "comoda-6-o-mas", label: "Cómodas y Cajoneras (6 o más cajones)", price: 1000, href: "/servicio/armado-comodas/" },
   { id: "escritorio-gerencial", label: "Escritorios Gerenciales y Reunión", price: 1100, href: "/servicio/armado-muebles-oficina/" },
-  { id: "cuna", label: "Cunas", price: 700, href: "/servicio/armado-cuna/" },
+  { id: "cuna", label: "Cunas estándar", price: 700, href: "/servicio/armado-cuna/" },
+  { id: "cuna-funcional", label: "Cunas funcionales / convertibles", price: 1200, href: "/servicio/armado-cuna/" },
   { id: "cucheta", label: "Cuchetas", price: 1200, href: "/servicio/armado-juego-camas/" },
   { id: "tricama", label: "Tricamas", price: 1100, href: "/servicio/armado-juego-camas/" },
   { id: "tricama-ropero", label: "Tricamas con ropero", price: 1400, href: "/servicio/armado-juego-camas/" },
+  { id: "multicama", label: "Multicamas y Camas Funcionales", price: 1300, href: "/servicio/armado-juego-camas/" },
+  { id: "soporte-tv", label: "Instalación de soporte de TV en pared", price: 800, href: "/servicio/instalacion-soporte-tv-pared/" },
 ];
 
 export const formatPrice = (n: number) => `$ ${n.toLocaleString("es-UY")}`;

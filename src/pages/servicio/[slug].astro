@@ -79,6 +79,23 @@ function extractFAQ(body) {
 
 const faqItems = extractFAQ(entry.body);
 
+// Precios de la tabla visible de la página ("| Artículo | $ 1.050 |") como Offers del
+// schema: así los buscadores y asistentes de IA leen el mismo precio que ve el cliente.
+function extractOffers(body) {
+  const offers = [];
+  for (const match of body.matchAll(/^\|\s*([^|]+?)\s*\|\s*\$\s*([\d.]+)/gm)) {
+    offers.push({
+      "@type": "Offer",
+      "name": match[1],
+      "price": Number(match[2].replace(/\./g, "")),
+      "priceCurrency": "UYU",
+    });
+  }
+  return offers;
+}
+
+const offers = extractOffers(entry.body);
+
 // El cliente llega al chat diciendo qué servicio quiere, no un mensaje genérico.
 const whatsappMessage = `Hola, quisiera una cotización de: ${entry.data.menu} (Montevideo).`;
 
@@ -90,7 +107,8 @@ const serviceSchema = [
     "description": entry.data.description,
     "provider": { "@id": "https://armadoresmontevideo.uy/#organization" },
     "areaServed": { "@type": "City", "name": "Montevideo" },
-    "serviceType": "Armado de Muebles"
+    "serviceType": "Armado de Muebles",
+    ...(offers.length > 0 ? { offers } : {})
   },
   {
     "@context": "https://schema.org",

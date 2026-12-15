@@ -5,7 +5,7 @@ import Navbar from "@components/navbar/navbar.astro";
 import FloatingWhatsapp from "@components/ui/FloatingWhatsapp.astro";
 import "../styles/tailwind.css";
 import "@fontsource-variable/manrope";
-import { SITE, PROFILES  } from '../consts';
+import { SITE, PROFILES, priceList } from '../consts';
 import Cta from "@components/cta.astro";
 
 const sameAs = [PROFILES.GOOGLE_BUSINESS, PROFILES.INSTAGRAM, PROFILES.FACEBOOK].filter(Boolean);
@@ -36,7 +36,10 @@ const localBusinessSchema = {
   "url": "https://armadoresmontevideo.uy",
   "telephone": "+598-91-961-625",
   "email": "contacto@armadoresmontevideo.uy",
-  "priceRange": "$$",
+  // Rango real de la lista de precios (consts.ts), en pesos uruguayos.
+  "priceRange": `UYU ${Math.min(...priceList.map(p => p.price))} - ${Math.max(...priceList.map(p => p.price))}`,
+  "currenciesAccepted": "UYU",
+  "paymentAccepted": "Efectivo, Prex",
   ...(sameAs.length > 0 ? { "sameAs": sameAs } : {}),
   "address": {
     "@type": "PostalAddress",
