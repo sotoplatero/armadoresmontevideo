@@ -171,6 +171,7 @@ export const priceList: PriceItem[] = [
   { id: "tricama", label: "Tricamas", price: 1100, href: "/servicio/armado-juego-camas/" },
   { id: "tricama-ropero", label: "Tricamas con ropero", price: 1400, href: "/servicio/armado-juego-camas/" },
   { id: "multicama", label: "Multicamas y Camas Funcionales", price: 1300, href: "/servicio/armado-juego-camas/" },
+  { id: "mueble-bano", label: "Muebles de baño (vanitorys, botiquines y muebles con espejo)", price: 600, href: "/servicio/armado-mueble-bano/" },
   { id: "soporte-tv", label: "Instalación de soporte de TV en pared", price: 800, href: "/servicio/instalacion-soporte-tv-pared/" },
 ];
 
