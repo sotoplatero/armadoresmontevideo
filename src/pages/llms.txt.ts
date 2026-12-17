@@ -37,7 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "Datos clave:",
     "",
-    "- Todos los precios publicados son mínimos (\"desde\"), en pesos uruguayos: desde $350 por mueble (una silla). Son precios de referencia porque cada mueble es diferente: el precio final depende del modelo y se confirma gratis y sin compromiso con una foto por WhatsApp.",
+    "- Todos los precios publicados son mínimos (\"desde\"), en pesos uruguayos: desde $400 por mueble (una silla). Son precios de referencia porque cada mueble es diferente: el precio final depende del modelo y se confirma gratis y sin compromiso con una foto por WhatsApp.",
     `- Traslado incluido en la zona 1. En la zona 2 el traslado cuesta ${formatPrice(TRAVEL_FEE_ZONE_2)} fijos por visita. Solo trabajamos dentro del departamento de Montevideo.`,
     "- Visitas en el día según disponibilidad, sin recargo por urgencia.",
     "- Llevamos todas las herramientas y dejamos el lugar limpio.",

@@ -1,9 +1,9 @@
 ---
 title: Armador de Muebles Multiusos y Libreros en Montevideo
-description: "Armamos tu estantería, biblioteca o mueble multiuso a domicilio en Montevideo desde $700. Nivelados y fijados a la pared, con garantía de 30 días. Cotizá por WhatsApp."
+description: "Armamos tu estantería, biblioteca o mueble multiuso a domicilio en Montevideo desde $800. Nivelados y fijados a la pared, con garantía de 30 días. Cotizá por WhatsApp."
 menu: Armado de Estanterías
-priceLabel: "desde $700"
-seoTitle: "Armado de Estanterías y Bibliotecas en Montevideo · $700"
+priceLabel: "desde $800"
+seoTitle: "Armado de Estanterías y Bibliotecas en Montevideo · $800"
 updated: "2026-11-29"
 ---
 
@@ -24,11 +24,11 @@ Trabajamos con todo tipo de estanterías, racks, bibliotecas y muebles modulares
 
 ## ¿Cuánto cuesta armar una estantería?
 
-Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cuesta $700 como referencia.
+Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cuesta $800 como referencia.
 
 | Artículo | Precio desde |
 |----------|--------|
-| Bibliotecas, racks y multiusos | $700 |
+| Bibliotecas, racks y multiusos | $800 |
 
 Estos precios son orientativos: el precio final depende del modelo y tamaño del mueble. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
@@ -37,7 +37,7 @@ Estos precios son orientativos: el precio final depende del modelo y tamaño del
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar una estantería?**
-Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cuesta $700 como referencia. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
+Armar una estantería, biblioteca o mueble multiuso a domicilio en Montevideo cuesta $800 como referencia. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto tiempo lleva?**
 La mayoría de las estanterías las armamos en 1 a 2 horas.

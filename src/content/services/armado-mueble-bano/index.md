@@ -1,8 +1,8 @@
 ---
 title: Armador y Montaje de Muebles de Baño en Montevideo
-description: "Armamos y fijamos a la pared tu mueble de baño en Montevideo desde $600: vanitorys, botiquines y muebles con espejo. Llevamos las herramientas y damos garantía. Cotizá por WhatsApp."
+description: "Armamos y fijamos a la pared tu mueble de baño en Montevideo desde $700: vanitorys, botiquines y muebles con espejo. Llevamos las herramientas y damos garantía. Cotizá por WhatsApp."
 menu: Armado de Muebles de Baño
-priceLabel: "desde $600"
+priceLabel: "desde $700"
 seoTitle: "Armado y Montaje de Muebles de Baño en Montevideo"
 updated: "2026-12-15"
 ---
@@ -26,11 +26,11 @@ El proceso es simple: mandanos una foto por [WhatsApp](https://wa.me/59891961625
 
 ## ¿Cuánto cuesta armar un mueble de baño?
 
-Armar un mueble de baño a domicilio en Montevideo cuesta desde $600, con la fijación a la pared incluida.
+Armar un mueble de baño a domicilio en Montevideo cuesta desde $700, con la fijación a la pared incluida.
 
 | Artículo | Precio desde |
 |----------|--------|
-| Muebles de baño: vanitorys, botiquines y muebles con espejo | $600 |
+| Muebles de baño: vanitorys, botiquines y muebles con espejo | $700 |
 
 Es un precio de referencia, porque cada mueble es diferente: el precio final depende del tamaño, del modelo y del tipo de pared. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
@@ -39,7 +39,7 @@ Es un precio de referencia, porque cada mueble es diferente: el precio final dep
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar un mueble de baño?**
-Desde $600, con la fijación a la pared incluida. El precio final depende del tamaño y del modelo: mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te confirmamos el precio exacto gratis. [Ver todos los precios](/precios/).
+Desde $700, con la fijación a la pared incluida. El precio final depende del tamaño y del modelo: mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te confirmamos el precio exacto gratis. [Ver todos los precios](/precios/).
 
 **¿Incluyen la fijación a la pared?**
 Sí, si el mueble va colgado, lo fijamos y nivelamos.

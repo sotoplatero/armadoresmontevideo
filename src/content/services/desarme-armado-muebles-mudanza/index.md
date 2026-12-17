@@ -2,7 +2,7 @@
 title: "Desarmador de Muebles para Mudanzas: Desarme y Armado en Montevideo"
 description: "¿Buscás un desarmador de muebles en Montevideo? Desarmamos roperos, camas y comedores antes de la mudanza y los armamos en tu nueva casa. Con garantía. Cotizá por WhatsApp."
 menu: Desarme y Armado (Mudanzas)
-priceLabel: "armado desde $350"
+priceLabel: "armado desde $400"
 seoTitle: "Desarmador de Muebles en Montevideo: Desarme y Armado"
 updated: "2026-11-29"
 ---
@@ -39,14 +39,14 @@ No hace falta que te mudes para llamarnos. También desarmamos muebles cuando ne
 
 ## ¿Cuánto cuesta desarmar y armar un mueble?
 
-El precio depende del tipo y la cantidad de muebles. Como referencia, el armado va [desde $350 por mueble](/precios/) y el desarme se cotiza aparte según la complejidad. Si contratás desarme y armado juntos, o varios muebles en la misma mudanza, hay descuento.
+El precio depende del tipo y la cantidad de muebles. Como referencia, el armado va [desde $400 por mueble](/precios/) y el desarme se cotiza aparte según la complejidad. Si contratás desarme y armado juntos, o varios muebles en la misma mudanza, hay descuento.
 
 ---
 
 ## Preguntas Frecuentes
 
 **¿Cuánto cobra un desarmador de muebles?**
-Depende del mueble y de cuántos sean. El armado va desde $350 por mueble y el desarme se cotiza aparte según la complejidad; mandanos fotos por WhatsApp y te pasamos el precio sin compromiso.
+Depende del mueble y de cuántos sean. El armado va desde $400 por mueble y el desarme se cotiza aparte según la complejidad; mandanos fotos por WhatsApp y te pasamos el precio sin compromiso.
 
 **¿Desarman muebles aunque no me mude?**
 Sí. Podés contratar solo el desarme, por ejemplo para cambiar un ropero de habitación, guardarlo o venderlo.

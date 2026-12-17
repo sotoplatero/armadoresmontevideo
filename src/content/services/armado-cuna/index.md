@@ -1,9 +1,9 @@
 ---
 title: Armador de Cunas en Montevideo
-description: "Armamos la cuna de tu bebé a domicilio en Montevideo desde $700. Estándar, funcionales y convertibles, firmes y seguras. Con garantía de 30 días. Cotizá por WhatsApp."
+description: "Armamos la cuna de tu bebé a domicilio en Montevideo desde $800. Estándar, funcionales y convertibles, firmes y seguras. Con garantía de 30 días. Cotizá por WhatsApp."
 menu: Armado de Cunas
-priceLabel: "desde $700"
-seoTitle: "Armador de Cunas en Montevideo · Desde $700"
+priceLabel: "desde $800"
+seoTitle: "Armador de Cunas en Montevideo · Desde $800"
 updated: "2026-11-29"
 ---
 
@@ -24,12 +24,12 @@ Llegamos con las herramientas, armamos la cuna siguiendo las instrucciones del f
 
 ## ¿Cuánto cuesta armar una cuna?
 
-Armar una cuna a domicilio en Montevideo cuesta $700 si es estándar y $1.200 si es funcional o convertible.
+Armar una cuna a domicilio en Montevideo cuesta $800 si es estándar y $1.400 si es funcional o convertible.
 
 | Artículo | Precio desde |
 |----------|--------|
-| Cuna estándar | $700 |
-| Cuna funcional / convertible | $1200 |
+| Cuna estándar | $800 |
+| Cuna funcional / convertible | $1400 |
 
 Estos precios son orientativos: el precio final depende del modelo de la cuna. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
@@ -38,7 +38,7 @@ Estos precios son orientativos: el precio final depende del modelo de la cuna. M
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar una cuna?**
-Armar una cuna a domicilio en Montevideo cuesta $700 si es estándar y $1.200 si es funcional o convertible. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
+Armar una cuna a domicilio en Montevideo cuesta $800 si es estándar y $1.400 si es funcional o convertible. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto tiempo lleva?**
 Entre 1 y 2 horas dependiendo del modelo.

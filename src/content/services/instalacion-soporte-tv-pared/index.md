@@ -1,10 +1,10 @@
 ---
 title: Instalación de Soporte de TV en Montevideo
-description: "Instalamos el soporte y colgamos tu TV en la pared a domicilio en Montevideo por $800. Soportes fijos, inclinables y articulados, en ladrillo, hormigón o durlock. Cotizá por WhatsApp."
+description: "Instalamos el soporte y colgamos tu TV en la pared a domicilio en Montevideo por $900. Soportes fijos, inclinables y articulados, en ladrillo, hormigón o durlock. Cotizá por WhatsApp."
 menu: Instalación de Soporte de TV
-priceLabel: "$800"
+priceLabel: "$900"
 updated: "2026-11-29"
-seoTitle: "Instalación de Soporte de TV a Domicilio en Montevideo · $800"
+seoTitle: "Instalación de Soporte de TV a Domicilio en Montevideo · $900"
 ---
 
 ¿Compraste una TV y necesitás que alguien instale el soporte en la pared? Vamos a tu casa en Montevideo, fijamos el soporte de forma segura y te dejamos la TV nivelada y lista para usar. Trabajamos sobre cualquier tipo de pared: ladrillo, hormigón, durlock/yeso y placas.
@@ -27,11 +27,11 @@ Si además compraste un **rack o mueble para el living**, también [armamos rack
 
 ## ¿Cuánto cuesta instalar un soporte de TV?
 
-Instalar un soporte de TV en la pared a domicilio en Montevideo cuesta $800 como referencia. Incluye colocar el soporte, colgar la TV y nivelarla; el soporte lo ponés vos.
+Instalar un soporte de TV en la pared a domicilio en Montevideo cuesta $900 como referencia. Incluye colocar el soporte, colgar la TV y nivelarla; el soporte lo ponés vos.
 
 | Servicio | Precio desde |
 |----------|--------|
-| Instalación de soporte de TV en pared (soporte incluido por el cliente) | $800 |
+| Instalación de soporte de TV en pared (soporte incluido por el cliente) | $900 |
 
 Estos precios son orientativos. El valor final depende del tipo de pared y del soporte. Mandanos una foto de la TV y del lugar por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)). [Ver todos los precios](/precios/).
 
@@ -59,7 +59,7 @@ Una TV mal fijada es un riesgo real: tornillos en el taco equivocado o un soport
 No, el soporte lo comprás vos según el modelo de tu TV. Nosotros lo instalamos. Si tenés dudas de qué soporte comprar, consultanos y te orientamos antes.
 
 **¿Cuánto cuesta instalar una TV en la pared?**
-La instalación del soporte de TV en pared cuesta $800 como referencia, con el traslado incluido en la mayoría de los barrios de Montevideo. El precio final depende del tipo de pared y del soporte; mandanos una foto y te confirmamos el valor exacto.
+La instalación del soporte de TV en pared cuesta $900 como referencia, con el traslado incluido en la mayoría de los barrios de Montevideo. El precio final depende del tipo de pared y del soporte; mandanos una foto y te confirmamos el valor exacto.
 
 **¿Necesito un instalador de TV aparte para colgarla?**
 No. El mismo servicio incluye colocar el soporte y colgar la TV en la pared, así que no tenés que contratar a nadie más.

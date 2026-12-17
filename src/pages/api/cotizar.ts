@@ -20,6 +20,9 @@ import Anthropic from "@anthropic-ai/sdk";
 import { coverage, priceList, TRAVEL_FEE_ZONE_2, CALCULADORA_ACTIVA } from "../../consts";
 import { rateLimit } from "../../lib/rate-limit";
 
+// Los combos se cotizan por WhatsApp: la foto suele mostrar un solo mueble.
+const calcItems = priceList.filter((p) => !p.id.startsWith("combo-"));
+
 const MODEL = "claude-sonnet-5-5";
 const MAX_BODY_BYTES = 3_000_000; // el cliente achica la foto a ~1280 px, ~300 KB
 const MAX_IMAGE_BYTES = 2_000_000;
@@ -42,7 +45,7 @@ const SCHEMA = {
       items: {
         type: "object",
         properties: {
-          id: { type: "string", enum: [...priceList.map((p) => p.id), OTHER] },
+          id: { type: "string", enum: [...calcItems.map((p) => p.id), OTHER] },
           descripcion: { type: "string" },
           cantidad: { type: "integer" },
         },
@@ -62,7 +65,7 @@ const SYSTEM_PROMPT = `Sos el asistente de cotización de Armadores Montevideo, 
 La foto puede mostrar el mueble armado, la caja o el embalaje, una captura de la tienda donde lo compró, o la hoja del manual. Usá todo lo que se vea (dibujos, medidas, cantidad de puertas o cajones, texto de la caja) para elegir el ítem correcto.
 
 Lista de ítems (id: descripción, precio de referencia en pesos uruguayos):
-${priceList.map((p) => `- ${p.id}: ${p.label} ($${p.price}${p.unit ? ` ${p.unit}` : ""})`).join("\n")}
+${calcItems.map((p) => `- ${p.id}: ${p.label} ($${p.price}${p.unit ? ` ${p.unit}` : ""})`).join("\n")}
 - ${OTHER}: un mueble que no encaja en ningún ítem de la lista
 
 Reglas:

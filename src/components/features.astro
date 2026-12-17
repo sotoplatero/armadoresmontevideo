@@ -4,7 +4,7 @@ import { Icon } from "astro-icon/components";
 
 const features = [
   {
-    title: "Precio cerrado desde $350",
+    title: "Precio cerrado desde $400",
     description: "Publicamos los precios y te confirmamos el tuyo antes de ir. Sabés cuánto pagás antes de confirmar, no al terminar.",
     icon: "bx:bxs-badge-check",
   },
@@ -18,6 +18,11 @@ const features = [
     description: "Si algo no queda bien, volvemos y lo arreglamos sin costo. Así de simple.",
     icon: "bx:bxs-shield-alt-2",
   },
+  {
+    title: "Siempre nuestro equipo",
+    description: "No somos una app que te manda a un desconocido. Quien te cotiza es quien va a tu casa y responde por el trabajo.",
+    icon: "bx:bxs-group",
+  },
 ];
 ---
 
@@ -30,7 +35,7 @@ const features = [
   </p>
 </div>
 
-<div class="grid md:grid-cols-3 mt-10 gap-10 md:gap-12">
+<div class="grid md:grid-cols-2 lg:grid-cols-4 mt-10 gap-10 md:gap-12">
   {
     features.map((item) => (
       <div class="flex gap-4 items-start">

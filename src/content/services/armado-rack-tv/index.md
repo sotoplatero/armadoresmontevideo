@@ -1,9 +1,9 @@
 ---
 title: "Armado de Racks y Muebles para TV en Montevideo"
-description: "Armamos tu rack o mueble para TV a domicilio en Montevideo desde $700. También instalamos el soporte de la TV en la pared. Con garantía de 30 días. Cotizá por WhatsApp."
+description: "Armamos tu rack o mueble para TV a domicilio en Montevideo desde $800. También instalamos el soporte de la TV en la pared. Con garantía de 30 días. Cotizá por WhatsApp."
 menu: Montaje de Rack para TV
-priceLabel: "desde $700"
-seoTitle: "Armado de Rack para TV en Montevideo · Desde $700"
+priceLabel: "desde $800"
+seoTitle: "Armado de Rack para TV en Montevideo · Desde $800"
 updated: "2026-11-29"
 ---
 
@@ -24,11 +24,11 @@ Armamos racks, centros de entretenimiento, muebles con estantes y cualquier mueb
 
 ## ¿Cuánto cuesta armar un rack para TV?
 
-Armar un rack o centro de entretenimiento a domicilio en Montevideo cuesta $700 como referencia.
+Armar un rack o centro de entretenimiento a domicilio en Montevideo cuesta $800 como referencia.
 
 | Artículo | Precio desde |
 |----------|--------|
-| Rack para TV / centro de entretenimiento | $700 |
+| Rack para TV / centro de entretenimiento | $800 |
 
 Estos precios son orientativos: el precio final depende del modelo y tamaño del mueble. Mandanos una foto por [WhatsApp](https://wa.me/59891961625) y te damos el precio exacto. Incluye herramientas, garantía de 30 días y el traslado en la mayoría de los barrios ([ver zonas](/precios/#zonas)) — y si lo necesitás hoy, armamos en el día sin recargo. [Ver todos los precios](/precios/).
 
@@ -37,7 +37,7 @@ Estos precios son orientativos: el precio final depende del modelo y tamaño del
 ## Preguntas Frecuentes
 
 **¿Cuánto cuesta armar un rack para TV?**
-Armar un rack o centro de entretenimiento a domicilio en Montevideo cuesta $700 como referencia. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
+Armar un rack o centro de entretenimiento a domicilio en Montevideo cuesta $800 como referencia. El traslado está incluido en la mayoría de los barrios de Montevideo y el precio exacto te lo confirmamos gratis con una foto.
 
 **¿Cuánto demora?**
 Un rack estándar lo armamos en 1 a 2 horas.
